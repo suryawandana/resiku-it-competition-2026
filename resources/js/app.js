@@ -41,18 +41,18 @@ if (confirmModal) {
 
     const tones = {
         danger: {
-            button: 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-500 shadow-rose-600/20',
-            iconWrap: 'bg-rose-50 text-rose-600',
+            button: 'bg-rose-700 hover:bg-rose-800 focus:ring-rose-600 shadow-rose-700/20',
+            iconWrap: 'bg-rose-50 text-rose-700',
             icon: 'fa-solid fa-triangle-exclamation',
         },
         primary: {
-            button: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 shadow-emerald-600/20',
-            iconWrap: 'bg-emerald-50 text-emerald-600',
+            button: 'bg-forest hover:bg-forest-deep focus:ring-forest shadow-forest/20',
+            iconWrap: 'bg-butter text-forest-deep',
             icon: 'fa-solid fa-circle-question',
         },
         warning: {
-            button: 'bg-amber-500 hover:bg-amber-600 focus:ring-amber-400 shadow-amber-500/20',
-            iconWrap: 'bg-amber-50 text-amber-600',
+            button: 'bg-amber-400 hover:bg-amber-500 focus:ring-amber-400 shadow-amber-400/20',
+            iconWrap: 'bg-butter text-forest-deep',
             icon: 'fa-solid fa-circle-exclamation',
         },
     };

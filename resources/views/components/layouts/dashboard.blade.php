@@ -37,87 +37,88 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
     <x-flash />
 
-    <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
+    <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-ink/40 lg:hidden"></div>
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-emerald-950 text-emerald-100 transition-transform duration-200 lg:translate-x-0">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-white transition-transform duration-200 lg:inset-y-3 lg:left-3 lg:translate-x-0 lg:rounded-3xl lg:border lg:border-hairline lg:shadow-soft">
         <div class="flex h-16 items-center justify-between px-5">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-emerald-950 shadow-sm">
-                    <x-icon name="leaf" class="h-5 w-5" />
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-white shadow-sm shadow-forest/20">
+                    <x-icon name="leaf" class="h-4 w-4" />
                 </span>
-                <span class="text-lg font-bold tracking-tight text-white">Resi<span class="text-lime-300">ku</span></span>
+                <span class="text-lg font-semibold tracking-tight text-ink">Resi<span class="text-forest">ku</span></span>
             </a>
-            <button type="button" id="sidebar-close" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');document.getElementById('sidebar-overlay').classList.add('hidden')" class="rounded-lg p-1.5 text-emerald-200 hover:bg-white/10 lg:hidden">
+            <button type="button" id="sidebar-close" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');document.getElementById('sidebar-overlay').classList.add('hidden')" class="rounded-full p-1.5 text-muted hover:bg-muted-pill hover:text-ink lg:hidden">
                 <x-icon name="x" class="h-5 w-5" />
             </button>
         </div>
 
-        <div class="mx-5 mt-2 rounded-xl bg-white/5 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-300/80 ring-1 ring-white/10">
+        <div class="mx-4 mt-1 inline-flex items-center gap-2 rounded-full bg-muted-pill px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-forest"></span>
             {{ $user->isAdmin() ? 'Panel Administrator' : 'Panel Pengguna' }}
         </div>
 
-        <nav class="mt-4 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
+        <nav class="mt-3 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
             @foreach ($menu as $item)
                 @php $isActive = request()->routeIs(...explode('|', $item['active'])); @endphp
                 <a href="{{ route($item['route']) }}"
-                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition {{ $isActive ? 'bg-emerald-500/20 text-white ring-1 ring-emerald-400/30' : 'text-emerald-100/75 hover:bg-white/5 hover:text-white' }}">
-                    <x-icon :name="$item['icon']" class="h-5 w-5 {{ $isActive ? 'text-lime-300' : 'text-emerald-300/70' }}" />
+                   class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold transition {{ $isActive ? 'bg-muted-pill text-forest-deep' : 'text-muted hover:bg-muted-pill/70 hover:text-ink' }}">
+                    <x-icon :name="$item['icon']" class="h-5 w-5 {{ $isActive ? 'text-forest' : 'text-[#B3AFA2]' }}" />
                     {{ $item['label'] }}
                 </a>
             @endforeach
         </nav>
 
-        <div class="border-t border-white/10 p-3">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-emerald-100/75 hover:bg-white/5 hover:text-white">
-                <x-icon name="globe" class="h-5 w-5 text-emerald-300/70" />
+        <div class="border-t border-hairline p-3">
+            <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold text-muted transition hover:bg-muted-pill/70 hover:text-ink">
+                <x-icon name="globe" class="h-5 w-5 text-[#B3AFA2]" />
                 Lihat Situs
             </a>
-            <div class="mt-2 flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-lime-300 to-emerald-400 text-sm font-bold text-emerald-950">
+            <div class="mt-2 flex items-center gap-3 rounded-2xl bg-muted-pill p-2.5">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-butter text-sm font-semibold text-forest-deep ring-1 ring-inset ring-hairline-strong/60">
                     {{ strtoupper(mb_substr($user->name, 0, 1)) }}
                 </div>
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold text-white">{{ $user->name }}</p>
-                    <p class="truncate text-xs text-emerald-300/70">{{ $user->role->label() }}</p>
+                    <p class="truncate text-[13px] font-semibold text-ink">{{ $user->name }}</p>
+                    <p class="truncate text-[11.5px] text-muted">{{ $user->role->label() }}</p>
                 </div>
                 <form method="POST" action="{{ route('logout') }}" data-confirm-title="Keluar Akun" data-confirm="Anda yakin ingin keluar dari akun ini?" data-confirm-action="Ya, Keluar" data-confirm-tone="danger">
                     @csrf
-                    <button type="submit" class="rounded-lg p-1.5 text-emerald-200/70 hover:bg-white/10 hover:text-white" title="Keluar">
-                        <x-icon name="logout" class="h-5 w-5" />
+                    <button type="submit" class="rounded-full p-1.5 text-muted transition hover:bg-white hover:text-ink" title="Keluar">
+                        <x-icon name="logout" class="h-4 w-4" />
                     </button>
                 </form>
             </div>
         </div>
     </aside>
 
-    <div class="lg:pl-64">
-        <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/85 px-4 backdrop-blur sm:px-6 lg:px-8">
+    <div class="lg:pl-[17.5rem]">
+        <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-hairline bg-canvas px-4 sm:px-6 lg:px-8">
             <div class="flex min-w-0 items-center gap-3">
-                <button type="button" id="sidebar-toggle" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
-                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+                <button type="button" id="sidebar-toggle" class="rounded-full border border-hairline bg-white p-2 text-muted hover:bg-muted-pill lg:hidden">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </button>
-                <h1 class="truncate text-lg font-bold tracking-tight text-slate-900">{{ $title }}</h1>
+                <h1 class="truncate text-[20px] font-semibold tracking-tight text-ink sm:text-[24px]">{{ $title }}</h1>
             </div>
 
             <div class="flex items-center gap-3">
                 @unless ($user->isAdmin())
-                    <a href="{{ route('points.index') }}" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/15 hover:bg-emerald-100">
+                    <a href="{{ route('points.index') }}" class="inline-flex items-center gap-1.5 rounded-full bg-butter px-3.5 py-1.5 text-[13px] font-semibold tabular-nums text-forest-deep transition hover:bg-[#F4E7BE]">
                         <x-icon name="coins" class="h-4 w-4" />
                         {{ number_format($user->points, 0, ',', '.') }} poin
                     </a>
                 @endunless
-                <div class="hidden items-center gap-2 sm:flex">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">
+                <div class="hidden items-center gap-2.5 sm:flex">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">
                         {{ strtoupper(mb_substr($user->name, 0, 1)) }}
                     </div>
                     <div class="leading-tight">
-                        <p class="max-w-[10rem] truncate text-sm font-semibold text-slate-800">{{ $user->name }}</p>
-                        <p class="text-xs text-slate-500">{{ $user->role->label() }}</p>
+                        <p class="max-w-[10rem] truncate text-[13px] font-semibold text-ink">{{ $user->name }}</p>
+                        <p class="text-[11.5px] text-muted">{{ $user->role->label() }}</p>
                     </div>
                 </div>
             </div>
