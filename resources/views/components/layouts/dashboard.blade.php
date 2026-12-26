@@ -42,15 +42,15 @@
 
     <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-ink/40 lg:hidden"></div>
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-white transition-transform duration-200 lg:inset-y-3 lg:left-3 lg:translate-x-0 lg:rounded-3xl lg:border lg:border-hairline lg:shadow-soft">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-forest transition-transform duration-200 lg:inset-y-3 lg:left-3 lg:translate-x-0 lg:rounded-3xl lg:border lg:border-hairline lg:shadow-soft">
         <div class="flex h-16 items-center justify-between px-5">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-white shadow-sm shadow-forest/20">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-butter text-forest-deep shadow-sm">
                     <x-icon name="leaf" class="h-4 w-4" />
                 </span>
-                <span class="text-lg font-semibold tracking-tight text-ink">Resi<span class="text-forest">ku</span></span>
+                <span class="text-lg font-semibold tracking-tight text-white">Resi<span class="text-butter">ku</span></span>
             </a>
-            <button type="button" id="sidebar-close" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');document.getElementById('sidebar-overlay').classList.add('hidden')" class="rounded-full p-1.5 text-muted hover:bg-muted-pill hover:text-ink lg:hidden">
+            <button type="button" id="sidebar-close" onclick="document.getElementById('sidebar').classList.add('-translate-x-full');document.getElementById('sidebar-overlay').classList.add('hidden')" class="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white lg:hidden">
                 <x-icon name="x" class="h-5 w-5" />
             </button>
         </div>
@@ -64,18 +64,14 @@
             @foreach ($menu as $item)
                 @php $isActive = request()->routeIs(...explode('|', $item['active'])); @endphp
                 <a href="{{ route($item['route']) }}"
-                   class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold transition {{ $isActive ? 'bg-muted-pill text-forest-deep' : 'text-muted hover:bg-muted-pill/70 hover:text-ink' }}">
-                    <x-icon :name="$item['icon']" class="h-5 w-5 {{ $isActive ? 'text-forest' : 'text-[#B3AFA2]' }}" />
+                   class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold transition {{ $isActive ? 'bg-muted-pill text-forest-deep' : 'text-white hover:bg-forest-deep' }}">
+                    <x-icon :name="$item['icon']" class="h-5 w-5 {{ $isActive ? 'text-forest' : 'text-white' }}" />
                     {{ $item['label'] }}
                 </a>
             @endforeach
         </nav>
 
-        <div class="border-t border-hairline p-3">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold text-muted transition hover:bg-muted-pill/70 hover:text-ink">
-                <x-icon name="globe" class="h-5 w-5 text-[#B3AFA2]" />
-                Lihat Situs
-            </a>
+        <div class="p-3">
             <div class="mt-2 flex items-center gap-3 rounded-2xl bg-muted-pill p-2.5">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-butter text-sm font-semibold text-forest-deep ring-1 ring-inset ring-hairline-strong/60">
                     {{ strtoupper(mb_substr($user->name, 0, 1)) }}

@@ -8,7 +8,7 @@
             <p class="mt-1 text-sm text-muted">Hadiah akan tampil di katalog pengguna bila statusnya aktif dan stok tersedia.</p>
         </div>
 
-        <form method="POST" action="{{ route('admin.rewards.store') }}" class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
+        <form method="POST" enctype="multipart/form-data" action="{{ route('admin.rewards.store') }}" class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
             @include('admin.rewards._form')
         </form>
     </div>

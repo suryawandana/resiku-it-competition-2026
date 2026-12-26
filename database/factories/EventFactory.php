@@ -20,7 +20,7 @@ class EventFactory extends Factory
     {
         return [
             'title' => fake()->sentence(4),
-            'icon' => 'fa-solid fa-tree',
+            'image' => null,
             'description' => fake()->paragraph(),
             'location' => fake()->address(),
             'starts_at' => now()->addDays(fake()->numberBetween(1, 20)),

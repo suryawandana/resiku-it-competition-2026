@@ -220,10 +220,8 @@
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             @forelse ($rewards as $reward)
                 <div class="flex flex-col overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-float">
-                    <div class="flex h-36 items-center justify-center bg-muted-pill">
-                        <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-butter text-2xl text-forest-deep">
-                            <i class="{{ $reward->icon }}" aria-hidden="true"></i>
-                        </span>
+                    <div class="h-44 w-full overflow-hidden bg-muted-pill">
+                        <x-upload-image :path="$reward->image" :alt="$reward->name" />
                     </div>
                     <div class="flex flex-1 flex-col p-5">
                         <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{{ $reward->category }}</span>
@@ -253,22 +251,22 @@
 
             <div class="mt-10 grid gap-5 lg:grid-cols-3">
                 @forelse ($upcomingEvents as $event)
-                    <div class="flex flex-col rounded-3xl border border-hairline bg-cream p-6">
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-butter text-lg text-forest-deep">
-                                <i class="{{ $event->icon }}" aria-hidden="true"></i>
+                    <div class="flex flex-col overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-float">
+                        <div class="relative h-40 w-full overflow-hidden bg-muted-pill">
+                            <x-upload-image :path="$event->image" :alt="$event->title" />
+                            <span class="absolute right-4 top-4 rounded-full bg-butter px-3 py-1 text-xs font-semibold tabular-nums text-[#5B4A15] shadow-sm">+{{ number_format($event->points_reward, 0, ',', '.') }} poin</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-5">
+                            <h3 class="text-[16px] font-semibold text-ink">{{ $event->title }}</h3>
+                            <p class="mt-2 line-clamp-2 flex-1 text-[13.5px] leading-relaxed text-muted">{{ $event->description }}</p>
+                            <div class="mt-4 space-y-2 text-[13px] text-muted">
+                                <p class="flex items-center gap-2"><x-icon name="calendar" class="h-4 w-4 text-forest" /> {{ $event->starts_at->translatedFormat('l, d F Y · H:i') }}</p>
+                                <p class="flex items-center gap-2"><x-icon name="map-pin" class="h-4 w-4 text-forest" /> {{ $event->location }}</p>
                             </div>
-                            <span class="rounded-full bg-butter px-3 py-1 text-xs font-semibold tabular-nums text-[#5B4A15]">+{{ number_format($event->points_reward, 0, ',', '.') }} poin</span>
-                        </div>
-                        <h3 class="mt-4 text-[17px] font-semibold text-ink">{{ $event->title }}</h3>
-                        <p class="mt-2 line-clamp-2 flex-1 text-[13.5px] leading-relaxed text-muted">{{ $event->description }}</p>
-                        <div class="mt-5 space-y-2 text-[13px] text-muted">
-                            <p class="flex items-center gap-2"><x-icon name="calendar" class="h-4 w-4 text-forest" /> {{ $event->starts_at->translatedFormat('l, d F Y · H:i') }}</p>
-                            <p class="flex items-center gap-2"><x-icon name="map-pin" class="h-4 w-4 text-forest" /> {{ $event->location }}</p>
-                        </div>
-                        <div class="mt-5 flex items-center justify-between border-t border-hairline pt-4 text-xs text-muted">
-                            <span>{{ $event->registeredCount() }} peserta terdaftar</span>
-                            <span>{{ $event->quota ? 'Kuota '.$event->quota : 'Kuota terbuka' }}</span>
+                            <div class="mt-4 flex items-center justify-between border-t border-hairline pt-4 text-xs text-muted">
+                                <span>{{ $event->registeredCount() }} peserta terdaftar</span>
+                                <span>{{ $event->quota ? 'Kuota '.$event->quota : 'Kuota terbuka' }}</span>
+                            </div>
                         </div>
                     </div>
                 @empty

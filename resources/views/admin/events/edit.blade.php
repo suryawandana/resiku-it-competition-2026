@@ -8,7 +8,7 @@
             <p class="mt-1 text-sm text-muted">Perubahan informasi event akan langsung terlihat oleh pengguna.</p>
         </div>
 
-        <form method="POST" action="{{ route('admin.events.update', $event) }}" class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
+        <form method="POST" enctype="multipart/form-data" action="{{ route('admin.events.update', $event) }}" class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
             @include('admin.events._form')
         </form>
     </div>

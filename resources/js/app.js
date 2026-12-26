@@ -1,43 +1,48 @@
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
-// Sidebar toggle (mobile)
-const sidebar = document.getElementById('sidebar');
-const sidebarOverlay = document.getElementById('sidebar-overlay');
-const sidebarToggle = document.getElementById('sidebar-toggle');
+const formatNumber = (value) => new Intl.NumberFormat('id-ID').format(value);
+const formatRupiah = (value) => `Rp ${formatNumber(value)}`;
 
-const openSidebar = () => {
-    sidebar?.classList.remove('-translate-x-full');
-    sidebarOverlay?.classList.remove('hidden');
-};
+function initSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const toggle = document.getElementById('sidebar-toggle');
 
-const closeSidebar = () => {
-    sidebar?.classList.add('-translate-x-full');
-    sidebarOverlay?.classList.add('hidden');
-};
+    toggle?.addEventListener('click', () => {
+        sidebar?.classList.remove('-translate-x-full');
+        overlay?.classList.remove('hidden');
+    });
 
-sidebarToggle?.addEventListener('click', openSidebar);
-sidebarOverlay?.addEventListener('click', closeSidebar);
+    overlay?.addEventListener('click', () => {
+        sidebar?.classList.add('-translate-x-full');
+        overlay?.classList.add('hidden');
+    });
+}
 
-// Auto dismiss flash messages
-document.querySelectorAll('[data-flash]').forEach((element) => {
-    setTimeout(() => {
-        element.style.transition = 'opacity 0.4s ease';
-        element.style.opacity = '0';
-        setTimeout(() => element.remove(), 400);
-    }, 5000);
-});
+function initFlashMessages() {
+    document.querySelectorAll('[data-flash]').forEach((element) => {
+        setTimeout(() => {
+            element.style.transition = 'opacity 0.4s ease';
+            element.style.opacity = '0';
+            setTimeout(() => element.remove(), 400);
+        }, 5000);
+    });
+}
 
-// Confirmation modal (replaces native browser confirm dialogs)
-const confirmModal = document.getElementById('confirm-modal');
+function initConfirmModal() {
+    const modal = document.getElementById('confirm-modal');
 
-if (confirmModal) {
-    const confirmTitle = document.getElementById('confirm-title');
-    const confirmMessage = document.getElementById('confirm-message');
-    const confirmAction = document.getElementById('confirm-action');
-    const confirmIconWrap = document.getElementById('confirm-icon');
-    const confirmIcon = document.getElementById('confirm-icon-symbol');
-    const confirmOk = document.getElementById('confirm-ok');
-    const confirmCancel = document.getElementById('confirm-cancel');
+    if (!modal) {
+        return;
+    }
+
+    const title = document.getElementById('confirm-title');
+    const message = document.getElementById('confirm-message');
+    const action = document.getElementById('confirm-action');
+    const iconWrap = document.getElementById('confirm-icon');
+    const icon = document.getElementById('confirm-icon-symbol');
+    const confirmButton = document.getElementById('confirm-ok');
+    const cancelButton = document.getElementById('confirm-cancel');
 
     const tones = {
         danger: {
@@ -50,36 +55,31 @@ if (confirmModal) {
             iconWrap: 'bg-butter text-forest-deep',
             icon: 'fa-solid fa-circle-question',
         },
-        warning: {
-            button: 'bg-amber-400 hover:bg-amber-500 focus:ring-amber-400 shadow-amber-400/20',
-            iconWrap: 'bg-butter text-forest-deep',
-            icon: 'fa-solid fa-circle-exclamation',
-        },
     };
 
     let pendingForm = null;
 
-    const closeConfirmModal = () => {
-        confirmModal.classList.add('hidden');
-        confirmModal.classList.remove('flex');
+    const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
         pendingForm = null;
     };
 
-    const openConfirmModal = (form) => {
+    const open = (form) => {
         pendingForm = form;
 
         const tone = tones[form.dataset.confirmTone] ?? tones.danger;
 
-        confirmTitle.textContent = form.dataset.confirmTitle || 'Konfirmasi';
-        confirmMessage.textContent = form.dataset.confirm || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
-        confirmAction.textContent = form.dataset.confirmAction || 'Ya, Lanjutkan';
-        confirmIconWrap.className = `flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl ${tone.iconWrap}`;
-        confirmIcon.className = tone.icon;
-        confirmOk.className = `inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${tone.button}`;
+        title.textContent = form.dataset.confirmTitle || 'Konfirmasi';
+        message.textContent = form.dataset.confirm || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+        action.textContent = form.dataset.confirmAction || 'Ya, Lanjutkan';
+        iconWrap.className = `flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base ${tone.iconWrap}`;
+        icon.className = tone.icon;
+        confirmButton.className = `inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${tone.button}`;
 
-        confirmModal.classList.remove('hidden');
-        confirmModal.classList.add('flex');
-        confirmOk.focus();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        confirmButton.focus();
     };
 
     document.addEventListener('submit', (event) => {
@@ -90,183 +90,202 @@ if (confirmModal) {
         }
 
         event.preventDefault();
-        openConfirmModal(form);
+        open(form);
     });
 
-    confirmOk?.addEventListener('click', () => {
+    confirmButton.addEventListener('click', () => {
         if (!pendingForm) {
             return;
         }
 
         const form = pendingForm;
         form.dataset.confirmed = 'true';
-        closeConfirmModal();
+        close();
         form.requestSubmit();
     });
 
-    confirmCancel?.addEventListener('click', closeConfirmModal);
-    confirmModal.querySelectorAll('[data-confirm-cancel]').forEach((element) => {
-        element.addEventListener('click', closeConfirmModal);
+    cancelButton?.addEventListener('click', close);
+    modal.querySelectorAll('[data-confirm-cancel]').forEach((element) => {
+        element.addEventListener('click', close);
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !confirmModal.classList.contains('hidden')) {
-            closeConfirmModal();
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+            close();
         }
     });
 }
 
-// Redeem modal on reward catalog
-const redeemModal = document.getElementById('redeem-modal');
+function setRewardPreview(button, image, icon) {
+    if (button.dataset.rewardImage) {
+        image.src = button.dataset.rewardImage;
+        image.classList.remove('hidden');
+        icon.classList.add('hidden');
+    } else {
+        image.classList.add('hidden');
+        image.removeAttribute('src');
+        icon.classList.remove('hidden');
+    }
+}
 
-if (redeemModal) {
-    const userPoints = Number(redeemModal.dataset.userPoints || 0);
+function bindModalDismiss(modal, closeSelector, close) {
+    modal.querySelectorAll(closeSelector).forEach((element) => {
+        element.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+            close();
+        }
+    });
+}
+
+function initRedeemModal() {
+    const modal = document.getElementById('redeem-modal');
+
+    if (!modal) {
+        return;
+    }
+
+    const userPoints = Number(modal.dataset.userPoints || 0);
     const quantityInput = document.getElementById('redeem-quantity');
     const submitButton = document.getElementById('redeem-submit');
     const warning = document.getElementById('redeem-warning');
     const totalOutput = document.getElementById('redeem-total');
     const nameOutput = document.getElementById('redeem-name');
     const iconOutput = document.getElementById('redeem-icon');
+    const imageOutput = document.getElementById('redeem-image');
     const descriptionOutput = document.getElementById('redeem-description');
     const stockOutput = document.getElementById('redeem-stock');
     const pointsOutput = document.getElementById('redeem-user-points');
     const rewardIdInput = document.getElementById('redeem-reward-id');
-    let selectedCost = 100;
-    let selectedStock = 1;
 
-    const formatNumber = (value) => new Intl.NumberFormat('id-ID').format(value);
+    let selectedCost = 0;
+    let selectedStock = 1;
 
     const updateTotal = () => {
         const quantity = Math.max(1, Math.min(selectedStock, Number(quantityInput.value) || 1));
         quantityInput.value = quantity;
+
         const total = quantity * selectedCost;
         totalOutput.textContent = `${formatNumber(total)} poin`;
         pointsOutput.textContent = `${formatNumber(userPoints)} poin`;
 
-        if (total > userPoints) {
-            warning.classList.remove('hidden');
-            submitButton.disabled = true;
-            submitButton.classList.add('opacity-50', 'cursor-not-allowed');
-        } else {
-            warning.classList.add('hidden');
-            submitButton.disabled = false;
-            submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
+        const insufficient = total > userPoints;
+        warning.classList.toggle('hidden', !insufficient);
+        submitButton.disabled = insufficient;
+        submitButton.classList.toggle('opacity-50', insufficient);
+        submitButton.classList.toggle('cursor-not-allowed', insufficient);
     };
 
-    const closeModal = () => {
-        redeemModal.classList.add('hidden');
-        redeemModal.classList.remove('flex');
+    const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
     };
 
     document.querySelectorAll('.js-redeem').forEach((button) => {
         button.addEventListener('click', () => {
             selectedCost = Number(button.dataset.rewardCost);
             selectedStock = Number(button.dataset.rewardStock);
+
             rewardIdInput.value = button.dataset.rewardId;
             nameOutput.textContent = button.dataset.rewardName;
-            iconOutput.className = `${button.dataset.rewardIcon} text-2xl`;
             descriptionOutput.textContent = button.dataset.rewardDescription;
             stockOutput.textContent = `Sisa stok: ${button.dataset.rewardStock}`;
+            setRewardPreview(button, imageOutput, iconOutput);
+
             quantityInput.max = Math.min(selectedStock, 10);
             quantityInput.value = 1;
             updateTotal();
-            redeemModal.classList.remove('hidden');
-            redeemModal.classList.add('flex');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         });
     });
 
     quantityInput?.addEventListener('input', updateTotal);
-    redeemModal.querySelectorAll('[data-close-redeem]').forEach((element) => {
-        element.addEventListener('click', closeModal);
-    });
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            closeModal();
-        }
-    });
+    bindModalDismiss(modal, '[data-close-redeem]', close);
 }
 
-// Buy with money modal on reward catalog
-const buyModal = document.getElementById('buy-modal');
+function initBuyModal() {
+    const modal = document.getElementById('buy-modal');
 
-if (buyModal) {
+    if (!modal) {
+        return;
+    }
+
     const quantityInput = document.getElementById('buy-quantity');
     const submitButton = document.getElementById('buy-submit');
     const warning = document.getElementById('buy-warning');
     const totalOutput = document.getElementById('buy-total');
     const nameOutput = document.getElementById('buy-name');
     const iconOutput = document.getElementById('buy-icon');
+    const imageOutput = document.getElementById('buy-image');
     const descriptionOutput = document.getElementById('buy-description');
     const stockOutput = document.getElementById('buy-stock');
     const rewardIdInput = document.getElementById('buy-reward-id');
+
     let selectedPrice = 0;
     let selectedStock = 1;
 
-    const formatRupiah = (value) => `Rp ${new Intl.NumberFormat('id-ID').format(value)}`;
-
-    const updateBuyTotal = () => {
+    const updateTotal = () => {
         const rawQuantity = Number(quantityInput.value) || 1;
-        const quantity = Math.max(1, Math.min(selectedStock, 10, rawQuantity));
-        const exceedsStock = rawQuantity > Math.min(selectedStock, 10);
+        const maxQuantity = Math.min(selectedStock, 10);
+        const quantity = Math.max(1, Math.min(maxQuantity, rawQuantity));
+        const exceedsStock = rawQuantity > maxQuantity;
+
         quantityInput.value = quantity;
         totalOutput.textContent = formatRupiah(quantity * selectedPrice);
 
-        if (exceedsStock) {
-            warning.classList.remove('hidden');
-            submitButton.disabled = true;
-            submitButton.classList.add('opacity-50', 'cursor-not-allowed');
-        } else {
-            warning.classList.add('hidden');
-            submitButton.disabled = false;
-            submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
+        warning.classList.toggle('hidden', !exceedsStock);
+        submitButton.disabled = exceedsStock;
+        submitButton.classList.toggle('opacity-50', exceedsStock);
+        submitButton.classList.toggle('cursor-not-allowed', exceedsStock);
     };
 
-    const closeBuyModal = () => {
-        buyModal.classList.add('hidden');
-        buyModal.classList.remove('flex');
+    const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
     };
 
     document.querySelectorAll('.js-buy').forEach((button) => {
         button.addEventListener('click', () => {
             selectedPrice = Number(button.dataset.rewardPrice);
             selectedStock = Number(button.dataset.rewardStock);
+
             rewardIdInput.value = button.dataset.rewardId;
             nameOutput.textContent = button.dataset.rewardName;
-            iconOutput.className = `${button.dataset.rewardIcon} text-2xl`;
             descriptionOutput.textContent = button.dataset.rewardDescription;
             stockOutput.textContent = `Stok tersedia: ${button.dataset.rewardStock}`;
+            setRewardPreview(button, imageOutput, iconOutput);
+
             quantityInput.max = Math.min(selectedStock, 10);
             quantityInput.value = 1;
-            updateBuyTotal();
-            buyModal.classList.remove('hidden');
-            buyModal.classList.add('flex');
+            updateTotal();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         });
     });
 
-    quantityInput?.addEventListener('input', updateBuyTotal);
-    buyModal.querySelectorAll('[data-close-buy]').forEach((element) => {
-        element.addEventListener('click', closeBuyModal);
-    });
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            closeBuyModal();
-        }
-    });
+    quantityInput?.addEventListener('input', updateTotal);
+    bindModalDismiss(modal, '[data-close-buy]', close);
 }
 
-// Estimated points on deposit form
-const depositForm = document.getElementById('deposit-form');
+function initDepositForm() {
+    const form = document.getElementById('deposit-form');
 
-if (depositForm) {
+    if (!form) {
+        return;
+    }
+
     const weightInput = document.getElementById('weight');
     const estimateOutput = document.getElementById('estimated-points');
-    const unitOutput = document.getElementById('estimated-unit');
-    const categoryInputs = depositForm.querySelectorAll('input[name="waste_category_id"]');
+    const categoryInputs = form.querySelectorAll('input[name="waste_category_id"]');
 
     const updateEstimate = () => {
-        const selected = depositForm.querySelector('input[name="waste_category_id"]:checked');
+        const selected = form.querySelector('input[name="waste_category_id"]:checked');
+
         if (!selected) {
             estimateOutput.textContent = '0';
             return;
@@ -274,11 +293,17 @@ if (depositForm) {
 
         const weight = Number(weightInput.value) || 0;
         const points = Math.floor(weight * Number(selected.dataset.points));
-        estimateOutput.textContent = new Intl.NumberFormat('id-ID').format(points);
-        unitOutput.textContent = selected.dataset.unit;
+        estimateOutput.textContent = formatNumber(points);
     };
 
     categoryInputs.forEach((input) => input.addEventListener('change', updateEstimate));
     weightInput?.addEventListener('input', updateEstimate);
     updateEstimate();
 }
+
+initSidebar();
+initFlashMessages();
+initConfirmModal();
+initRedeemModal();
+initBuyModal();
+initDepositForm();

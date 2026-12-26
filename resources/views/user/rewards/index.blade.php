@@ -28,9 +28,9 @@
                         $inStock = $reward->stock > 0;
                     @endphp
                     <div class="flex flex-col overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-float">
-                        <div class="relative flex h-36 items-center justify-center bg-muted-pill text-5xl text-forest">
-                            <i class="{{ $reward->icon }}" aria-hidden="true"></i>
-                            <span class="absolute left-4 top-4 rounded-full bg-white/80 px-2.5 py-1 text-xs font-semibold text-forest shadow-soft ring-1 ring-inset ring-hairline-strong/70">{{ $reward->category }}</span>
+                        <div class="relative h-44 w-full overflow-hidden bg-muted-pill">
+                            <x-upload-image :path="$reward->image" :alt="$reward->name" />
+                            <span class="absolute left-4 top-4 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-forest shadow-sm ring-1 ring-inset ring-hairline-strong/70">{{ $reward->category }}</span>
                             @if (! $inStock)
                                 <span class="absolute right-4 top-4 rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Stok Habis</span>
                             @endif
@@ -66,7 +66,7 @@
                                                 class="js-redeem inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-forest/20 hover:bg-forest-deep"
                                                 data-reward-id="{{ $reward->id }}"
                                                 data-reward-name="{{ $reward->name }}"
-                                                data-reward-icon="{{ $reward->icon }}"
+                                                data-reward-image="{{ $reward->image ? asset('uploads/'.$reward->image) : '' }}"
                                                 data-reward-description="{{ $reward->description }}"
                                                 data-reward-cost="{{ $reward->points_cost }}"
                                                 data-reward-stock="{{ $reward->stock }}">
@@ -78,7 +78,7 @@
                                             class="js-buy inline-flex w-full items-center justify-center gap-2 rounded-full border border-hairline-strong bg-white px-4 py-2.5 text-sm font-semibold text-forest shadow-sm transition hover:bg-muted-pill"
                                             data-reward-id="{{ $reward->id }}"
                                             data-reward-name="{{ $reward->name }}"
-                                            data-reward-icon="{{ $reward->icon }}"
+                                            data-reward-image="{{ $reward->image ? asset('uploads/'.$reward->image) : '' }}"
                                             data-reward-description="{{ $reward->description }}"
                                             data-reward-price="{{ $reward->price }}"
                                             data-reward-stock="{{ $reward->stock }}">
@@ -110,7 +110,10 @@
         <div class="relative w-full max-w-md rounded-3xl border border-hairline bg-white p-6 shadow-float">
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-butter text-forest-deep"><i id="redeem-icon" class="fa-solid fa-gift text-2xl" aria-hidden="true"></i></span>
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-butter text-forest-deep">
+                        <img id="redeem-image" alt="" class="hidden h-full w-full object-cover">
+                        <i id="redeem-icon" class="fa-solid fa-image text-xl" aria-hidden="true"></i>
+                    </span>
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-forest">Konfirmasi Penukaran</p>
                         <h3 id="redeem-name" class="text-lg font-semibold text-ink">Nama Hadiah</h3>
@@ -172,7 +175,10 @@
         <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-hairline bg-white p-6 shadow-float">
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-butter text-forest-deep"><i id="buy-icon" class="fa-solid fa-gift text-2xl" aria-hidden="true"></i></span>
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-butter text-forest-deep">
+                        <img id="buy-image" alt="" class="hidden h-full w-full object-cover">
+                        <i id="buy-icon" class="fa-solid fa-image text-xl" aria-hidden="true"></i>
+                    </span>
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-forest">Konfirmasi Pembelian</p>
                         <h3 id="buy-name" class="text-lg font-semibold text-ink">Nama Produk</h3>

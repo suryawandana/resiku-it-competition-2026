@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('events', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('icon')->default('fa-solid fa-tree');
+            $table->string('image')->nullable();
             $table->text('description');
             $table->string('location');
             $table->dateTime('starts_at');

@@ -1,60 +1,60 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Resiku — Bank Sampah Digital
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Resiku adalah aplikasi bank sampah digital bertema **Empowering Innovation Through Technology** dengan subtema **Lingkungan & Keberlanjutan**. Pengguna dapat menyetor sampah, mengumpulkan poin, mengikuti event komunitas, lalu menukarkan poin atau membeli produk olahan sampah (furnitur, dekorasi, dan kerajinan daur ulang) dengan uang.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Setor Sampah** — pengguna mengajukan jenis sampah dan perkiraan berat; admin memverifikasi berat aktual dan poin otomatis masuk.
+- **Penukaran Poin** — pengguna menukar poin dengan produk; admin menyetujui (stok berkurang) atau menolak (poin dikembalikan).
+- **Pembelian dengan Uang** — checkout produk dengan Transfer Bank, QRIS, atau bayar di tempat, dilengkapi halaman instruksi pembayaran dan verifikasi oleh admin.
+- **Event Komunitas** — admin membuat event dengan gambar, pengguna mendaftar, dan poin diberikan saat kehadiran dicatat admin.
+- **Dashboard & Riwayat** — ringkasan statistik, mutasi poin, papan peringkat, dan riwayat transaksi.
+- **Panel Admin** — kelola kategori sampah, katalog produk (upload gambar), pesanan, event, dan pengguna.
+- **Desain** — Editorial Warm SaaS (kanvas krem, aksen hijau hutan & kuning mentega, Montserrat + Inter, ikon Font Awesome).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Akun Demo
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Peran   | Email              | Kata Sandi |
+| ------- | ------------------ | ---------- |
+| Admin   | `admin@resiku.id`  | `password` |
+| Pengguna| `budi@resiku.id`   | `password` |
 
-## Learning Laravel
+Pengguna demo lain: `siti@resiku.id`, `andi@resiku.id`, `dewi@resiku.id`, `rina@resiku.id`, `agus@resiku.id` (semua dengan kata sandi `password`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.5, Laravel 13, SQLite
+- Blade, Tailwind CSS 4, Vite 8
+- Font Awesome Free 7 (di-bundle via Vite)
+- Pest untuk pengujian
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Menjalankan Aplikasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://localhost:8000`.
 
-## Contributing
+> Gambar demo produk dan event tersimpan di `public/uploads/`. Gambar yang diunggah admin melalui panel disimpan di folder yang sama (disk `uploads`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Menjalankan Test
 
-## Code of Conduct
+```bash
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Struktur Singkat
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# resiku-it-competition-2026
-# resiku-it-competition-2026
+- `app/Http/Controllers/User` — fitur sisi pengguna.
+- `app/Http/Controllers/Admin` — fitur panel administrator.
+- `app/Services/PointService.php` — pencatatan poin terpusat (credit/debit dengan row lock).
+- `app/Enums` — status & tipe yang digunakan pada deposit, penukaran, pembelian, event, dan poin.
+- `database/seeders` — seeder terpisah per domain (user, kategori, produk, event, aktivitas demo).
+- `resources/views` — layout, komponen Blade, dan halaman pengguna/admin.

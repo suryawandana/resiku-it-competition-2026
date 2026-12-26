@@ -52,16 +52,11 @@
                                         <p class="text-xs text-muted">{{ $redemption->user->email }}</p>
                                     </td>
                                     <td class="px-4 py-4">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-butter text-lg"><i class="{{ $redemption->reward->icon }}" aria-hidden="true"></i></span>
-                                            <div>
-                                                <p class="font-semibold text-ink">{{ $redemption->reward->name }}</p>
-                                                <p class="text-xs text-muted">{{ $redemption->quantity }}x · stok hadiah saat ini {{ $redemption->reward->stock }}</p>
-                                                @if ($redemption->notes)
-                                                    <p class="mt-1 max-w-xs text-xs text-muted">Catatan pengguna: {{ $redemption->notes }}</p>
-                                                @endif
-                                            </div>
-                                        </div>
+                                        <p class="font-semibold text-ink">{{ $redemption->reward->name }}</p>
+                                        <p class="text-xs text-muted">{{ $redemption->quantity }}x · stok hadiah saat ini {{ $redemption->reward->stock }}</p>
+                                        @if ($redemption->notes)
+                                            <p class="mt-1 max-w-xs text-xs text-muted">Catatan pengguna: {{ $redemption->notes }}</p>
+                                        @endif
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-4 font-semibold text-ink">{{ number_format($redemption->total_points, 0, ',', '.') }} poin</td>
                                     <td class="whitespace-nowrap px-4 py-4 text-muted">{{ $redemption->created_at->translatedFormat('d M Y · H:i') }}</td>

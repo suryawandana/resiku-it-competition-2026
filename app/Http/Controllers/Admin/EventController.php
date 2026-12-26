@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\EventRequest;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class EventController extends Controller
@@ -38,7 +39,6 @@ class EventController extends Controller
     {
         return view('admin.events.create', [
             'event' => new Event([
-                'icon' => 'fa-solid fa-tree',
                 'starts_at' => now()->addDays(7)->setTime(8, 0),
                 'points_reward' => 200,
                 'is_active' => true,
@@ -48,8 +48,11 @@ class EventController extends Controller
 
     public function store(EventRequest $request): RedirectResponse
     {
+        $validated = $request->validated();
+        $validated['image'] = $request->file('image')->store('events', 'uploads');
+
         Event::create([
-            ...$request->validated(),
+            ...$validated,
             'created_by' => $request->user()->id,
         ]);
 
@@ -82,7 +85,18 @@ class EventController extends Controller
 
     public function update(EventRequest $request, Event $event): RedirectResponse
     {
-        $event->update($request->validated());
+        $validated = $request->validated();
+        unset($validated['image']);
+
+        if ($request->hasFile('image')) {
+            if ($event->image) {
+                Storage::disk('uploads')->delete($event->image);
+            }
+
+            $validated['image'] = $request->file('image')->store('events', 'uploads');
+        }
+
+        $event->update($validated);
 
         return redirect()->route('admin.events.index')
             ->with('success', 'Event komunitas berhasil diperbarui.');
@@ -93,6 +107,10 @@ class EventController extends Controller
         if ($event->registrations()->where('status', EventRegistrationStatus::Attended)->exists()) {
             return redirect()->route('admin.events.index')
                 ->with('error', 'Event yang sudah memiliki peserta hadir tidak dapat dihapus. Nonaktifkan saja event ini.');
+        }
+
+        if ($event->image) {
+            Storage::disk('uploads')->delete($event->image);
         }
 
         $event->delete();

@@ -41,7 +41,7 @@
                                     <td class="whitespace-nowrap px-4 py-4 text-muted">{{ $purchase->created_at->translatedFormat('d M Y') }}</td>
                                     <td class="px-4 py-4">
                                         <div class="flex items-center gap-2.5">
-                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-butter text-forest"><i class="{{ $purchase->reward->icon }}" aria-hidden="true"></i></span>
+                                            <span class="flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
                                             <div class="min-w-0">
                                                 <p class="font-semibold text-ink">{{ $purchase->reward->name }}</p>
                                                 <p class="text-xs text-muted"><span class="font-mono">{{ $purchase->code() }}</span> · {{ $purchase->quantity }}x @ Rp {{ number_format($purchase->reward->price, 0, ',', '.') }}</p>

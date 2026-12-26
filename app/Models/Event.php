@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'title',
-    'icon',
+    'image',
     'description',
     'location',
     'starts_at',

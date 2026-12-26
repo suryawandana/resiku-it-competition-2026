@@ -7,7 +7,7 @@
         <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
             <div class="flex flex-col justify-between gap-4 border-b border-hairline p-5 sm:flex-row sm:items-center sm:p-6">
                 <div class="flex items-start gap-4">
-                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-butter text-3xl"><i class="{{ $event->icon }}" aria-hidden="true"></i></span>
+                    <span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-butter"><x-upload-image :path="$event->image" :alt="$event->title" /></span>
                     <div>
                         <h2 class="text-xl font-semibold text-ink">{{ $event->title }}</h2>
                         <p class="mt-1 text-sm text-muted">{{ $event->starts_at->translatedFormat('l, d F Y · H:i') }} · {{ $event->location }}</p>

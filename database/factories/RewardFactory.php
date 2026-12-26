@@ -20,7 +20,7 @@ class RewardFactory extends Factory
         return [
             'name' => fake()->words(3, true),
             'category' => fake()->randomElement(['Furnitur', 'Dekorasi', 'Aksesoris']),
-            'icon' => 'fa-solid fa-chair',
+            'image' => null,
             'description' => fake()->sentence(12),
             'points_cost' => fake()->numberBetween(500, 5000),
             'price' => fake()->numberBetween(20, 200) * 1000,

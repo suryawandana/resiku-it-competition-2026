@@ -35,10 +35,7 @@
                                 <tr class="hover:bg-cream">
                                     <td class="whitespace-nowrap px-5 py-4 text-muted">{{ $redemption->created_at->translatedFormat('d M Y') }}</td>
                                     <td class="px-5 py-4">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-butter text-lg"><i class="{{ $redemption->reward->icon }}" aria-hidden="true"></i></span>
-                                            <span class="font-semibold text-ink">{{ $redemption->reward->name }}</span>
-                                        </div>
+                                        <span class="font-semibold text-ink">{{ $redemption->reward->name }}</span>
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4 text-muted">{{ $redemption->quantity }}x</td>
                                     <td class="whitespace-nowrap px-5 py-4 font-semibold text-ink">{{ number_format($redemption->total_points, 0, ',', '.') }}</td>

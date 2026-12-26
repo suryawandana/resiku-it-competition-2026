@@ -8,7 +8,7 @@
             <p class="mt-1 text-sm text-muted">Perbarui informasi, harga poin, atau stok hadiah.</p>
         </div>
 
-        <form method="POST" action="{{ route('admin.rewards.update', $reward) }}" class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
+        <form method="POST" enctype="multipart/form-data" action="{{ route('admin.rewards.update', $reward) }}" class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
             @include('admin.rewards._form')
         </form>
     </div>

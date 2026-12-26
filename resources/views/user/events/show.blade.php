@@ -9,16 +9,16 @@
         @endif
 
         <div class="overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft">
+            <div class="h-52 w-full overflow-hidden bg-muted-pill sm:h-64">
+                <x-upload-image :path="$event->image" :alt="$event->title" />
+            </div>
             <div class="border-b border-hairline bg-butter p-6 sm:p-8">
                 <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-xl text-forest-deep ring-1 ring-inset ring-hairline"><i class="{{ $event->icon }}" aria-hidden="true"></i></span>
-                        <div>
-                            <span class="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold tabular-nums text-forest-deep ring-1 ring-inset ring-hairline">
-                                +{{ number_format($event->points_reward, 0, ',', '.') }} poin kehadiran
-                            </span>
-                            <h2 class="mt-3 text-[24px] font-semibold tracking-tight text-ink sm:text-[30px]">{{ $event->title }}</h2>
-                        </div>
+                    <div>
+                        <span class="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold tabular-nums text-forest-deep ring-1 ring-inset ring-hairline">
+                            +{{ number_format($event->points_reward, 0, ',', '.') }} poin kehadiran
+                        </span>
+                        <h2 class="mt-3 text-[24px] font-semibold tracking-tight text-ink sm:text-[30px]">{{ $event->title }}</h2>
                     </div>
                     @if ($registration)
                         <x-status-badge :label="$registration->status->label()" :classes="$registration->status->badgeClasses()" class="self-start" />

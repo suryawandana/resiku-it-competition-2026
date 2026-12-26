@@ -25,7 +25,7 @@ class RewardRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'category' => ['required', 'string', 'max:50'],
-            'icon' => ['required', 'string', 'max:60', 'regex:/^fa-(solid|regular|brands)( fa-[a-z0-9-]+)+$/'],
+            'image' => [$this->route('reward') ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'description' => ['required', 'string', 'max:1000'],
             'points_cost' => ['required', 'integer', 'min:1', 'max:10000000'],
             'price' => ['required', 'integer', 'min:1', 'max:1000000000'],
@@ -42,12 +42,25 @@ class RewardRequest extends FormRequest
         return [
             'name' => 'nama hadiah',
             'category' => 'kategori',
-            'icon' => 'ikon',
+            'image' => 'gambar produk',
             'description' => 'deskripsi',
             'points_cost' => 'harga poin',
             'price' => 'harga (Rp)',
             'stock' => 'stok',
             'is_active' => 'status aktif',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'image.required' => 'Gambar produk wajib diunggah.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 }

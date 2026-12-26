@@ -7,7 +7,7 @@
         <div class="overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft">
             <div class="flex flex-col justify-between gap-4 border-b border-hairline p-5 sm:flex-row sm:items-center sm:p-6">
                 <div class="flex items-center gap-4">
-                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-butter text-2xl text-forest"><i class="{{ $purchase->reward->icon }}" aria-hidden="true"></i></span>
+                    <span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
                     <div>
                         <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#A9A59A]">{{ $purchase->code() }} · {{ $purchase->created_at->translatedFormat('d F Y · H:i') }}</p>
                         <h2 class="mt-0.5 text-xl font-semibold text-ink">{{ $purchase->reward->name }}</h2>

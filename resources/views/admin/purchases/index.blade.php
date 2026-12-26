@@ -47,7 +47,7 @@
                                 <tr class="align-top hover:bg-cream">
                                     <td class="px-3 py-4">
                                         <div class="flex items-start gap-2.5">
-                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-butter text-forest"><i class="{{ $purchase->reward->icon }}" aria-hidden="true"></i></span>
+                                            <span class="flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
                                             <div class="min-w-0">
                                                 <p class="font-semibold text-ink">{{ $purchase->reward->name }}</p>
                                                 <p class="mt-0.5 text-xs text-muted">{{ $purchase->code() }} · {{ $purchase->quantity }}x · stok {{ $purchase->reward->stock }}</p>

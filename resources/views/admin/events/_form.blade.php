@@ -13,12 +13,23 @@
         @error('title') <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p> @enderror
     </div>
 
-    <div>
-        <label for="icon" class="mb-1.5 block text-sm font-semibold text-ink">Ikon (Font Awesome)</label>
-        <input id="icon" name="icon" type="text" value="{{ old('icon', $event->icon) }}" required maxlength="60" placeholder="fa-solid fa-tree"
-               class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 font-mono text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
-        <p class="mt-1.5 text-xs text-muted">Gunakan kelas Font Awesome, contoh: <code class="rounded bg-muted-pill px-1.5 py-0.5 font-mono text-[11px]">fa-solid fa-tree</code></p>
-        @error('icon') <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p> @enderror
+    <div class="sm:col-span-2">
+        <label for="image" class="mb-1.5 block text-sm font-semibold text-ink">Gambar Event</label>
+        @if ($event->image)
+            <div class="mb-3 flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3">
+                <span class="flex h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-butter">
+                    <x-upload-image :path="$event->image" :alt="$event->title" />
+                </span>
+                <div class="text-xs text-muted">
+                    <p class="font-semibold text-ink">Gambar saat ini</p>
+                    <p class="mt-0.5">Unggah gambar baru untuk menggantinya.</p>
+                </div>
+            </div>
+        @endif
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" @required(! $event->exists)
+               class="block w-full cursor-pointer rounded-xl border border-hairline-strong bg-white text-sm text-muted file:mr-4 file:cursor-pointer file:border-0 file:bg-butter file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-forest-deep hover:file:bg-[#F4E7BE] focus:outline-none">
+        <p class="mt-1.5 text-xs text-muted">Format JPG, PNG, atau WebP. Maksimal 2 MB. {{ $event->exists ? 'Biarkan kosong jika tidak ingin mengganti gambar.' : 'Gambar akan tampil pada kartu dan detail event.' }}</p>
+        @error('image') <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p> @enderror
     </div>
 
     <div>

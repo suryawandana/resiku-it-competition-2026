@@ -51,7 +51,7 @@
                         @forelse ($upcomingEvents as $event)
                             @php $myRegistration = $myRegistrations->get($event->id); @endphp
                             <a href="{{ route('events.show', $event) }}" class="flex items-center gap-4 rounded-2xl border border-hairline bg-cream p-4 transition hover:border-hairline-strong hover:bg-muted-pill">
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-butter text-base text-forest-deep"><i class="{{ $event->icon }}" aria-hidden="true"></i></span>
+                                <span class="flex h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$event->image" :alt="$event->title" /></span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-ink">{{ $event->title }}</p>
                                     <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">

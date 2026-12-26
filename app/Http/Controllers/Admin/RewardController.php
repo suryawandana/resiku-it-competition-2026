@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\RewardRequest;
 use App\Models\Reward;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class RewardController extends Controller
@@ -27,7 +28,6 @@ class RewardController extends Controller
         return view('admin.rewards.create', [
             'reward' => new Reward([
                 'category' => 'Furnitur',
-                'icon' => 'fa-solid fa-chair',
                 'price' => 25000,
                 'is_active' => true,
             ]),
@@ -36,7 +36,10 @@ class RewardController extends Controller
 
     public function store(RewardRequest $request): RedirectResponse
     {
-        Reward::create($request->validated());
+        $validated = $request->validated();
+        $validated['image'] = $request->file('image')->store('rewards', 'uploads');
+
+        Reward::create($validated);
 
         return redirect()->route('admin.rewards.index')
             ->with('success', 'Hadiah berhasil ditambahkan ke katalog.');
@@ -51,7 +54,18 @@ class RewardController extends Controller
 
     public function update(RewardRequest $request, Reward $reward): RedirectResponse
     {
-        $reward->update($request->validated());
+        $validated = $request->validated();
+        unset($validated['image']);
+
+        if ($request->hasFile('image')) {
+            if ($reward->image) {
+                Storage::disk('uploads')->delete($reward->image);
+            }
+
+            $validated['image'] = $request->file('image')->store('rewards', 'uploads');
+        }
+
+        $reward->update($validated);
 
         return redirect()->route('admin.rewards.index')
             ->with('success', 'Hadiah berhasil diperbarui.');
@@ -59,9 +73,13 @@ class RewardController extends Controller
 
     public function destroy(Reward $reward): RedirectResponse
     {
-        if ($reward->redemptions()->exists()) {
+        if ($reward->redemptions()->exists() || $reward->purchases()->exists()) {
             return redirect()->route('admin.rewards.index')
-                ->with('error', 'Hadiah tidak dapat dihapus karena sudah memiliki riwayat penukaran. Nonaktifkan saja hadiah ini.');
+                ->with('error', 'Hadiah tidak dapat dihapus karena sudah memiliki riwayat penukaran atau pembelian. Nonaktifkan saja hadiah ini.');
+        }
+
+        if ($reward->image) {
+            Storage::disk('uploads')->delete($reward->image);
         }
 
         $reward->delete();

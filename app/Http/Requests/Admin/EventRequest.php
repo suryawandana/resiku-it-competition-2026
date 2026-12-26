@@ -24,7 +24,7 @@ class EventRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:150'],
-            'icon' => ['required', 'string', 'max:60', 'regex:/^fa-(solid|regular|brands)( fa-[a-z0-9-]+)+$/'],
+            'image' => [$this->route('event') ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'description' => ['required', 'string', 'max:2000'],
             'location' => ['required', 'string', 'max:255'],
             'starts_at' => ['required', 'date'],
@@ -41,13 +41,26 @@ class EventRequest extends FormRequest
     {
         return [
             'title' => 'judul event',
-            'icon' => 'ikon',
+            'image' => 'gambar event',
             'description' => 'deskripsi',
             'location' => 'lokasi',
             'starts_at' => 'tanggal pelaksanaan',
             'quota' => 'kuota peserta',
             'points_reward' => 'poin hadiah',
             'is_active' => 'status aktif',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'image.required' => 'Gambar event wajib diunggah.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 }

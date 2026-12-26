@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'category', 'icon', 'description', 'points_cost', 'price', 'stock', 'is_active'])]
+#[Fillable(['name', 'category', 'image', 'description', 'points_cost', 'price', 'stock', 'is_active'])]
 class Reward extends Model
 {
     /** @use HasFactory<RewardFactory> */

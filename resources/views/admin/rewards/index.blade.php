@@ -35,7 +35,7 @@
                                 <tr class="hover:bg-cream">
                                     <td class="px-5 py-4">
                                         <div class="flex items-center gap-3">
-                                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-xl"><i class="{{ $reward->icon }}" aria-hidden="true"></i></span>
+                                            <span class="flex h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$reward->image" :alt="$reward->name" /></span>
                                             <div class="min-w-0">
                                                 <p class="font-semibold text-ink">{{ $reward->name }}</p>
                                                 <p class="text-xs text-muted">{{ $reward->category }}</p>
