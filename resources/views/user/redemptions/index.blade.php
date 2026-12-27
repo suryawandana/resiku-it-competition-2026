@@ -11,7 +11,7 @@
         </div>
 
         @if ($redemptions->isEmpty())
-            <x-empty-state icon="fa-solid fa-gift" title="Belum ada penukaran hadiah" description="Kumpulkan poin dari setoran sampah dan event komunitas, lalu tukarkan dengan produk daur ulang di katalog hadiah.">
+            <x-empty-state icon="gift" title="Belum ada penukaran hadiah" description="Kumpulkan poin dari setoran sampah dan event komunitas, lalu tukarkan dengan produk daur ulang di katalog hadiah.">
                 <a href="{{ route('rewards.index') }}" class="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep">
                     <x-icon name="gift" class="h-4 w-4" /> Lihat Katalog Hadiah
                 </a>

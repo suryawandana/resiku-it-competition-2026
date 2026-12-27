@@ -4,7 +4,7 @@
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div>
                     <p class="text-[13px] font-medium text-muted">Panel Administrator Resiku</p>
-                    <h2 class="mt-1.5 text-[26px] font-semibold tracking-tight text-ink sm:text-[32px]">Halo, {{ auth()->user()->name }} <i class="fa-solid fa-hand text-forest" aria-hidden="true"></i></h2>
+                    <h2 class="mt-1.5 text-[26px] font-semibold tracking-tight text-ink sm:text-[32px]">Halo, {{ auth()->user()->name }} <x-icon name="hand" class="inline-block h-6 w-6 align-[-2px] text-forest" /></h2>
                     <p class="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-muted">
                         Ada <span class="font-semibold text-forest-deep">{{ $stats['pending_deposits'] }} setoran sampah</span>,
                         <span class="font-semibold text-forest-deep">{{ $stats['pending_redemptions'] }} penukaran hadiah</span>, dan
@@ -23,16 +23,16 @@
         </section>
 
         <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <x-stat-card label="Setoran Menunggu" :value="number_format($stats['pending_deposits'], 0, ',', '.')" icon="fa-solid fa-hourglass-half" tone="amber" hint="Perlu diverifikasi" />
-            <x-stat-card label="Penukaran Menunggu" :value="number_format($stats['pending_redemptions'], 0, ',', '.')" icon="fa-solid fa-box-open" tone="sky" hint="Perlu diproses" />
-            <x-stat-card label="Pembelian Menunggu" :value="number_format($stats['pending_purchases'], 0, ',', '.')" icon="fa-solid fa-cart-shopping" tone="lime" hint="Menunggu konfirmasi pembayaran" />
-            <x-stat-card label="Sampah Dikelola" :value="number_format($stats['waste_kg'], 1, ',', '.').' kg'" icon="fa-solid fa-recycle" tone="emerald" hint="Total setoran disetujui" />
+            <x-stat-card label="Setoran Menunggu" :value="number_format($stats['pending_deposits'], 0, ',', '.')" icon="hourglass-half" tone="amber" hint="Perlu diverifikasi" />
+            <x-stat-card label="Penukaran Menunggu" :value="number_format($stats['pending_redemptions'], 0, ',', '.')" icon="box-open" tone="sky" hint="Perlu diproses" />
+            <x-stat-card label="Pembelian Menunggu" :value="number_format($stats['pending_purchases'], 0, ',', '.')" icon="cart" tone="lime" hint="Menunggu konfirmasi pembayaran" />
+            <x-stat-card label="Sampah Dikelola" :value="number_format($stats['waste_kg'], 1, ',', '.').' kg'" icon="recycle" tone="emerald" hint="Total setoran disetujui" />
         </section>
 
         <section class="grid gap-4 sm:grid-cols-3">
-            <x-stat-card label="Anggota Terdaftar" :value="number_format($stats['users'], 0, ',', '.')" icon="fa-solid fa-users" tone="lime" hint="Pengguna aktif terdaftar" />
-            <x-stat-card label="Total Poin Diberikan" :value="number_format($stats['points_distributed'], 0, ',', '.')" icon="fa-solid fa-coins" tone="violet" hint="Dari setoran, event, dan pengembalian" />
-            <x-stat-card label="Event Aktif Mendatang" :value="number_format($stats['active_events'], 0, ',', '.')" icon="fa-solid fa-tree" tone="emerald" hint="Masih membuka pendaftaran" />
+            <x-stat-card label="Anggota Terdaftar" :value="number_format($stats['users'], 0, ',', '.')" icon="users" tone="lime" hint="Pengguna aktif terdaftar" />
+            <x-stat-card label="Total Poin Diberikan" :value="number_format($stats['points_distributed'], 0, ',', '.')" icon="coins" tone="violet" hint="Dari setoran, event, dan pengembalian" />
+            <x-stat-card label="Event Aktif Mendatang" :value="number_format($stats['active_events'], 0, ',', '.')" icon="tree" tone="emerald" hint="Masih membuka pendaftaran" />
         </section>
 
         <div class="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -52,7 +52,7 @@
                     <div class="mt-4 divide-y divide-hairline">
                         @foreach ($latestPendingDeposits as $deposit)
                             <div class="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
-                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-sm text-forest-deep"><i class="{{ $deposit->wasteCategory->icon }}" aria-hidden="true"></i></span>
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-sm text-forest-deep"><x-icon :name="$deposit->wasteCategory->icon" class="h-4 w-4" /></span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-ink">{{ $deposit->user->name }}</p>
                                     <p class="truncate text-xs text-muted">{{ $deposit->wasteCategory->name }} · {{ number_format((float) $deposit->weight, 2, ',', '.') }} {{ $deposit->wasteCategory->unit }} · {{ $deposit->created_at->diffForHumans() }}</p>
@@ -141,7 +141,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-3 text-[13px]">
                                     <span class="flex min-w-0 items-center gap-2">
-                                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-butter text-xs text-forest-deep"><i class="{{ $category->icon }}" aria-hidden="true"></i></span>
+                                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-butter text-xs text-forest-deep"><x-icon :name="$category->icon" class="h-3.5 w-3.5" /></span>
                                         <span class="truncate font-medium text-ink">{{ $category->name }}</span>
                                     </span>
                                     <span class="shrink-0 font-semibold tabular-nums text-ink">{{ number_format($weight, 1, ',', '.') }} kg</span>

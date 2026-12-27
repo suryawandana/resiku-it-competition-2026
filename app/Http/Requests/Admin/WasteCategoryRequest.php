@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class WasteCategoryRequest extends FormRequest
 {
@@ -24,7 +25,7 @@ class WasteCategoryRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:100'],
-            'icon' => ['required', 'string', 'max:60', 'regex:/^fa-(solid|regular|brands)( fa-[a-z0-9-]+)+$/'],
+            'icon' => ['required', 'string', Rule::in(array_keys(config('icons.categories')))],
             'unit' => ['required', 'string', 'max:20'],
             'points_per_unit' => ['required', 'integer', 'min:1', 'max:1000000'],
             'description' => ['nullable', 'string', 'max:500'],
@@ -42,6 +43,16 @@ class WasteCategoryRequest extends FormRequest
             'unit' => 'satuan',
             'points_per_unit' => 'poin per satuan',
             'description' => 'deskripsi',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'icon.in' => 'Pilih salah satu ikon yang tersedia.',
         ];
     }
 }

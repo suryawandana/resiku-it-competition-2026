@@ -5,7 +5,7 @@
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div>
                     <p class="text-[13px] font-medium text-muted">Selamat datang kembali,</p>
-                    <h2 class="mt-1.5 text-[26px] font-semibold tracking-tight text-ink sm:text-[32px]">Halo, {{ $user->name }} <i class="fa-solid fa-hand text-forest" aria-hidden="true"></i></h2>
+                    <h2 class="mt-1.5 text-[26px] font-semibold tracking-tight text-ink sm:text-[32px]">Halo, {{ $user->name }} <x-icon name="hand" class="inline-block h-6 w-6 align-[-2px] text-forest" /></h2>
                     <p class="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted">
                         Terus setor sampah dan ikuti event komunitas untuk mengumpulkan poin. Saat ini ada
                         <span class="font-semibold text-forest-deep">{{ $affordableRewards }} hadiah</span> yang bisa Anda tukarkan.
@@ -29,10 +29,10 @@
 
         {{-- Stats --}}
         <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <x-stat-card label="Total Sampah Disetor" :value="number_format($totalWeight, 1, ',', '.').' kg'" icon="fa-solid fa-recycle" tone="emerald" hint="Dari setoran yang disetujui" />
-            <x-stat-card label="Setoran Menunggu" :value="number_format($pendingDeposits, 0, ',', '.')" icon="fa-solid fa-hourglass-half" tone="amber" hint="Menunggu verifikasi admin" />
-            <x-stat-card label="Event Terdaftar" :value="number_format($upcomingRegistrations, 0, ',', '.')" icon="fa-solid fa-tree" tone="sky" hint="Event mendatang yang Anda ikuti" />
-            <x-stat-card label="Hadiah Terjangkau" :value="number_format($affordableRewards, 0, ',', '.')" icon="fa-solid fa-gift" tone="lime" hint="Sesuai saldo poin saat ini" />
+            <x-stat-card label="Total Sampah Disetor" :value="number_format($totalWeight, 1, ',', '.').' kg'" icon="recycle" tone="emerald" hint="Dari setoran yang disetujui" />
+            <x-stat-card label="Setoran Menunggu" :value="number_format($pendingDeposits, 0, ',', '.')" icon="hourglass-half" tone="amber" hint="Menunggu verifikasi admin" />
+            <x-stat-card label="Event Terdaftar" :value="number_format($upcomingRegistrations, 0, ',', '.')" icon="tree" tone="sky" hint="Event mendatang yang Anda ikuti" />
+            <x-stat-card label="Hadiah Terjangkau" :value="number_format($affordableRewards, 0, ',', '.')" icon="gift" tone="lime" hint="Sesuai saldo poin saat ini" />
         </section>
 
         <div class="grid gap-6 lg:grid-cols-3">
@@ -93,7 +93,7 @@
                         <div class="mt-5 divide-y divide-hairline">
                             @foreach ($recentDeposits as $deposit)
                                 <a href="{{ route('deposits.show', $deposit) }}" class="flex items-center gap-4 py-3.5 first:pt-0 last:pb-0">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-sm text-forest-deep"><i class="{{ $deposit->wasteCategory->icon }}" aria-hidden="true"></i></span>
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-sm text-forest-deep"><x-icon :name="$deposit->wasteCategory->icon" class="h-4 w-4" /></span>
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate text-sm font-semibold text-ink">{{ $deposit->wasteCategory->name }}</p>
                                         <p class="text-xs text-muted">{{ number_format((float) $deposit->weight, 2, ',', '.') }} {{ $deposit->wasteCategory->unit }} · {{ $deposit->created_at->translatedFormat('d M Y') }}</p>
@@ -122,7 +122,7 @@
                     <div class="mt-4 space-y-3.5">
                         @forelse ($recentTransactions as $transaction)
                             <div class="flex items-start gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted-pill text-sm text-forest-deep"><i class="{{ $transaction->type->icon() }}" aria-hidden="true"></i></span>
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted-pill text-sm text-forest-deep"><x-icon :name="$transaction->type->icon()" class="h-4 w-4" /></span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-[13px] font-medium text-ink">{{ $transaction->description }}</p>
                                     <p class="text-xs text-muted">{{ $transaction->created_at->translatedFormat('d M Y · H:i') }}</p>

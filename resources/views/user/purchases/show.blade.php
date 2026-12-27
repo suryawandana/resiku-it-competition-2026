@@ -26,7 +26,7 @@
                 <div class="rounded-xl bg-muted-pill p-4">
                     <p class="text-xs font-medium uppercase tracking-wider text-[#A9A59A]">Metode Pembayaran</p>
                     <p class="mt-1 flex items-center gap-2 text-sm font-semibold text-ink">
-                        <i class="{{ $purchase->payment_method->icon() }} text-forest" aria-hidden="true"></i>
+                        <x-icon :name="$purchase->payment_method->icon()" class="h-4 w-4 text-forest" />
                         {{ $purchase->payment_method->label() }}
                     </p>
                     <p class="mt-0.5 text-xs text-muted">{{ $purchase->payment_method->description() }}</p>
@@ -53,7 +53,7 @@
                         <div class="rounded-2xl border border-hairline-strong bg-white p-5">
                             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-lg text-forest-deep ring-1 ring-inset ring-hairline"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+                                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-lg text-forest-deep ring-1 ring-inset ring-hairline"><x-icon name="building-columns" class="h-5 w-5" /></span>
                                     <div>
                                         <p class="text-xs font-medium uppercase tracking-wider text-[#A9A59A]">Transfer Bank</p>
                                         <p class="text-base font-semibold text-ink">Bank BCA <span class="font-mono tracking-wide">1234567890</span></p>
@@ -72,7 +72,7 @@
                     @elseif ($purchase->payment_method->value === 'qris')
                         <div class="flex flex-col items-center gap-5 rounded-2xl border border-hairline-strong bg-white p-5 sm:flex-row sm:items-center">
                             <div class="flex h-32 w-32 shrink-0 items-center justify-center rounded-2xl border-2 border-dashed border-hairline-strong bg-muted-pill text-6xl text-ink">
-                                <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                                <x-icon name="qrcode" class="h-16 w-16" />
                             </div>
                             <div class="text-center sm:text-left">
                                 <p class="text-base font-semibold text-ink">Pembayaran QRIS</p>
@@ -87,7 +87,7 @@
                     @else
                         <div class="rounded-2xl border border-hairline-strong bg-white p-5">
                             <div class="flex items-start gap-3">
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-lg text-forest-deep ring-1 ring-inset ring-hairline"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-lg text-forest-deep ring-1 ring-inset ring-hairline"><x-icon name="store" class="h-5 w-5" /></span>
                                 <div>
                                     <p class="text-base font-semibold text-ink">Bayar di Tempat</p>
                                     <p class="mt-1 text-sm leading-relaxed text-muted">

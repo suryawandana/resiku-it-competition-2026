@@ -11,13 +11,13 @@
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3">
-            <x-stat-card label="Total Belanja Terkonfirmasi" :value="'Rp '.number_format($totalSpent, 0, ',', '.')" icon="fa-solid fa-money-bill-wave" tone="emerald" />
-            <x-stat-card label="Menunggu Pembayaran" :value="number_format($pendingCount, 0, ',', '.')" icon="fa-solid fa-hourglass-half" tone="amber" />
-            <x-stat-card label="Total Pesanan" :value="number_format($purchases->total(), 0, ',', '.')" icon="fa-solid fa-receipt" tone="sky" />
+            <x-stat-card label="Total Belanja Terkonfirmasi" :value="'Rp '.number_format($totalSpent, 0, ',', '.')" icon="money-bill-wave" tone="emerald" />
+            <x-stat-card label="Menunggu Pembayaran" :value="number_format($pendingCount, 0, ',', '.')" icon="hourglass-half" tone="amber" />
+            <x-stat-card label="Total Pesanan" :value="number_format($purchases->total(), 0, ',', '.')" icon="receipt" tone="sky" />
         </div>
 
         @if ($purchases->isEmpty())
-            <x-empty-state icon="fa-solid fa-cart-shopping" title="Belum ada pembelian produk" description="Pilih produk olahan sampah di katalog, lalu beli dengan uang melalui transfer bank, QRIS, atau bayar di tempat.">
+            <x-empty-state icon="cart" title="Belum ada pembelian produk" description="Pilih produk olahan sampah di katalog, lalu beli dengan uang melalui transfer bank, QRIS, atau bayar di tempat.">
                 <a href="{{ route('rewards.index') }}" class="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep">
                     <x-icon name="cart" class="h-4 w-4" /> Lihat Katalog Produk
                 </a>
@@ -51,7 +51,7 @@
                                     <td class="whitespace-nowrap px-4 py-4">
                                         <p class="font-semibold text-ink">Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</p>
                                         <p class="mt-0.5 inline-flex items-center gap-1.5 text-xs text-muted">
-                                            <i class="{{ $purchase->payment_method->icon() }} text-[#A9A59A]" aria-hidden="true"></i>
+                                            <x-icon :name="$purchase->payment_method->icon()" class="h-3.5 w-3.5 text-[#A9A59A]" />
                                             {{ $purchase->payment_method->label() }}
                                         </p>
                                     </td>

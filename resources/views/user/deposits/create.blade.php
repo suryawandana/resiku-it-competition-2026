@@ -31,7 +31,7 @@
                                    data-points="{{ $category->points_per_unit }}" data-unit="{{ $category->unit }}"
                                    @checked(old('waste_category_id') == $category->id)
                                    class="sr-only" required>
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-butter text-2xl"><i class="{{ $category->icon }}" aria-hidden="true"></i></span>
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-butter text-2xl"><x-icon :name="$category->icon" class="h-5 w-5" /></span>
                             <span class="min-w-0 flex-1">
                                 <span class="block text-sm font-semibold text-ink">{{ $category->name }}</span>
                                 <span class="mt-0.5 block text-xs text-muted">{{ $category->description }}</span>

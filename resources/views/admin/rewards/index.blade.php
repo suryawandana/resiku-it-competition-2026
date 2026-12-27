@@ -11,7 +11,7 @@
         </div>
 
         @if ($rewards->isEmpty())
-            <x-empty-state icon="fa-solid fa-gift" title="Belum ada hadiah" description="Tambahkan produk olahan sampah ke katalog agar pengguna dapat menukarkan poinnya.">
+            <x-empty-state icon="gift" title="Belum ada hadiah" description="Tambahkan produk olahan sampah ke katalog agar pengguna dapat menukarkan poinnya.">
                 <a href="{{ route('admin.rewards.create') }}" class="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep">
                     <x-icon name="plus" class="h-4 w-4" /> Tambah Hadiah
                 </a>

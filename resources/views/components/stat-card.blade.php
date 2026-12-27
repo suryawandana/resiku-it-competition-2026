@@ -1,4 +1,4 @@
-@props(['label', 'value', 'icon' => 'fa-solid fa-chart-simple', 'hint' => null, 'tone' => 'emerald'])
+@props(['label', 'value', 'icon' => 'chart-simple', 'hint' => null, 'tone' => 'emerald'])
 
 <div {{ $attributes->merge(['class' => 'rounded-2xl border border-hairline bg-white p-6 shadow-soft']) }}>
     <div class="flex items-start justify-between gap-4">
@@ -9,8 +9,8 @@
                 <p class="mt-2.5 text-[13px] leading-relaxed text-muted">{{ $hint }}</p>
             @endif
         </div>
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
-            <i class="{{ $icon }}" aria-hidden="true"></i>
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-forest-deep">
+            <x-icon :name="$icon" class="h-4 w-4" />
         </div>
     </div>
 </div>

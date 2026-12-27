@@ -151,15 +151,15 @@
 
         <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             @foreach ([
-                ['icon' => 'fa-solid fa-recycle', 'step' => '01', 'title' => 'Setor Sampah', 'desc' => 'Ajukan setoran dengan memilih jenis sampah dan perkiraan berat, lalu bawa sampah ke bank sampah.'],
-                ['icon' => 'fa-solid fa-circle-check', 'step' => '02', 'title' => 'Verifikasi & Poin', 'desc' => 'Admin menimbang sampah, menyetujui setoran, dan poin otomatis masuk ke saldo Anda.'],
-                ['icon' => 'fa-solid fa-tree', 'step' => '03', 'title' => 'Ikuti Event', 'desc' => 'Daftar kegiatan komunitas seperti penanaman pohon dan dapatkan bonus poin saat hadir.'],
-                ['icon' => 'fa-solid fa-couch', 'step' => '04', 'title' => 'Tukar Hadiah', 'desc' => 'Tukarkan poin dengan furnitur dan produk olahan sampah hasil karya komunitas.'],
+                ['icon' => 'recycle', 'step' => '01', 'title' => 'Setor Sampah', 'desc' => 'Ajukan setoran dengan memilih jenis sampah dan perkiraan berat, lalu bawa sampah ke bank sampah.'],
+                ['icon' => 'check-circle', 'step' => '02', 'title' => 'Verifikasi & Poin', 'desc' => 'Admin menimbang sampah, menyetujui setoran, dan poin otomatis masuk ke saldo Anda.'],
+                ['icon' => 'tree', 'step' => '03', 'title' => 'Ikuti Event', 'desc' => 'Daftar kegiatan komunitas seperti penanaman pohon dan dapatkan bonus poin saat hadir.'],
+                ['icon' => 'couch', 'step' => '04', 'title' => 'Tukar Hadiah', 'desc' => 'Tukarkan poin dengan furnitur dan produk olahan sampah hasil karya komunitas.'],
             ] as $step)
                 <div class="group relative rounded-3xl border border-hairline bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:border-hairline-strong">
                     <span class="absolute right-6 top-6 text-xs font-semibold tracking-[0.18em] text-[#B3AFA2]">{{ $step['step'] }}</span>
                     <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-butter text-lg text-forest-deep">
-                        <i class="{{ $step['icon'] }}" aria-hidden="true"></i>
+                        <x-icon :name="$step['icon']" class="h-5 w-5" />
                     </div>
                     <h3 class="mt-5 text-[17px] font-semibold text-ink">{{ $step['title'] }}</h3>
                     <p class="mt-2 text-[13.5px] leading-relaxed text-muted">{{ $step['desc'] }}</p>
@@ -181,7 +181,7 @@
                 @forelse ($categories as $category)
                     <div class="flex items-start gap-4 rounded-2xl border border-hairline bg-cream p-5">
                         <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
-                            <i class="{{ $category->icon }}" aria-hidden="true"></i>
+                            <x-icon :name="$category->icon" class="h-5 w-5" />
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-start justify-between gap-2">

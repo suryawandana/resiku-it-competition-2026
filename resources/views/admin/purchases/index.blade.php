@@ -29,7 +29,7 @@
         @endif
 
         @if ($purchases->isEmpty())
-            <x-empty-state icon="fa-solid fa-cart-shopping" title="Belum ada pembelian pada filter ini" description="Pesanan produk yang dibeli pengguna dengan uang akan muncul di sini." />
+            <x-empty-state icon="cart" title="Belum ada pembelian pada filter ini" description="Pesanan produk yang dibeli pengguna dengan uang akan muncul di sini." />
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
@@ -61,7 +61,7 @@
                                     <td class="whitespace-nowrap px-3 py-4">
                                         <p class="font-semibold text-ink">Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</p>
                                         <p class="mt-1 inline-flex items-center gap-1.5 text-xs text-muted">
-                                            <i class="{{ $purchase->payment_method->icon() }} text-[#A9A59A]" aria-hidden="true"></i>
+                                            <x-icon :name="$purchase->payment_method->icon()" class="h-3.5 w-3.5 text-[#A9A59A]" />
                                             {{ $purchase->payment_method->label() }}
                                         </p>
                                     </td>

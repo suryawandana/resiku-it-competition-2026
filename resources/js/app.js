@@ -1,5 +1,3 @@
-import '@fortawesome/fontawesome-free/css/all.min.css';
-
 const formatNumber = (value) => new Intl.NumberFormat('id-ID').format(value);
 const formatRupiah = (value) => `Rp ${formatNumber(value)}`;
 
@@ -40,7 +38,6 @@ function initConfirmModal() {
     const message = document.getElementById('confirm-message');
     const action = document.getElementById('confirm-action');
     const iconWrap = document.getElementById('confirm-icon');
-    const icon = document.getElementById('confirm-icon-symbol');
     const confirmButton = document.getElementById('confirm-ok');
     const cancelButton = document.getElementById('confirm-cancel');
 
@@ -48,12 +45,12 @@ function initConfirmModal() {
         danger: {
             button: 'bg-rose-700 hover:bg-rose-800 focus:ring-rose-600 shadow-rose-700/20',
             iconWrap: 'bg-rose-50 text-rose-700',
-            icon: 'fa-solid fa-triangle-exclamation',
+            icon: 'danger',
         },
         primary: {
             button: 'bg-forest hover:bg-forest-deep focus:ring-forest shadow-forest/20',
             iconWrap: 'bg-butter text-forest-deep',
-            icon: 'fa-solid fa-circle-question',
+            icon: 'primary',
         },
     };
 
@@ -74,7 +71,9 @@ function initConfirmModal() {
         message.textContent = form.dataset.confirm || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
         action.textContent = form.dataset.confirmAction || 'Ya, Lanjutkan';
         iconWrap.className = `flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base ${tone.iconWrap}`;
-        icon.className = tone.icon;
+        iconWrap.querySelectorAll('[data-confirm-icon]').forEach((element) => {
+            element.classList.toggle('hidden', element.dataset.confirmIcon !== tone.icon);
+        });
         confirmButton.className = `inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${tone.button}`;
 
         modal.classList.remove('hidden');

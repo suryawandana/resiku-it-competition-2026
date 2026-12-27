@@ -10,7 +10,7 @@ Resiku adalah aplikasi bank sampah digital bertema **Empowering Innovation Throu
 - **Event Komunitas** — admin membuat event dengan gambar, pengguna mendaftar, dan poin diberikan saat kehadiran dicatat admin.
 - **Dashboard & Riwayat** — ringkasan statistik, mutasi poin, papan peringkat, dan riwayat transaksi.
 - **Panel Admin** — kelola kategori sampah, katalog produk (upload gambar), pesanan, event, dan pengguna.
-- **Desain** — Editorial Warm SaaS (kanvas krem, aksen hijau hutan & kuning mentega, Montserrat + Inter, ikon Font Awesome).
+- **Desain** — Editorial Warm SaaS (kanvas krem, aksen hijau hutan & kuning mentega, Montserrat + Inter, ikon SVG lokal).
 
 ## Akun Demo
 
@@ -25,7 +25,7 @@ Pengguna demo lain: `siti@resiku.id`, `andi@resiku.id`, `dewi@resiku.id`, `rina@
 
 - PHP 8.5, Laravel 13, SQLite
 - Blade, Tailwind CSS 4, Vite 8
-- Font Awesome Free 7 (di-bundle via Vite)
+- Ikon SVG lokal di `public/assets/icons` (sumber: Font Awesome Free SVG, CC BY 4.0) — dirender inline via komponen `<x-icon>`
 - Pest untuk pengujian
 
 ## Menjalankan Aplikasi

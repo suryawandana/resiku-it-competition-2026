@@ -11,7 +11,7 @@
         </div>
 
         @if ($events->isEmpty())
-            <x-empty-state icon="fa-solid fa-tree" title="Belum ada event komunitas" description="Buat event pertama seperti penanaman pohon atau workshop daur ulang untuk menggerakkan komunitas.">
+            <x-empty-state icon="tree" title="Belum ada event komunitas" description="Buat event pertama seperti penanaman pohon atau workshop daur ulang untuk menggerakkan komunitas.">
                 <a href="{{ route('admin.events.create') }}" class="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep">
                     <x-icon name="plus" class="h-4 w-4" /> Buat Event Baru
                 </a>

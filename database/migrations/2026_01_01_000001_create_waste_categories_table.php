@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('waste_categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('icon')->default('fa-solid fa-recycle');
+            $table->string('icon')->default('recycle');
             $table->string('unit')->default('kg');
             $table->unsignedInteger('points_per_unit');
             $table->text('description')->nullable();

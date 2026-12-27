@@ -20,9 +20,9 @@ enum PaymentMethod: string
     public function icon(): string
     {
         return match ($this) {
-            self::BankTransfer => 'fa-solid fa-building-columns',
-            self::Qris => 'fa-solid fa-qrcode',
-            self::CashOnPickup => 'fa-solid fa-store',
+            self::BankTransfer => 'building-columns',
+            self::Qris => 'qrcode',
+            self::CashOnPickup => 'store',
         };
     }
 

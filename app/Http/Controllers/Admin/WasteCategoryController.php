@@ -26,7 +26,7 @@ class WasteCategoryController extends Controller
     {
         return view('admin.categories.create', [
             'category' => new WasteCategory([
-                'icon' => 'fa-solid fa-recycle',
+                'icon' => 'recycle',
                 'unit' => 'kg',
             ]),
         ]);

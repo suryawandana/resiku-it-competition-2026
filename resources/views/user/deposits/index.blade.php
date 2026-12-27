@@ -11,13 +11,13 @@
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3">
-            <x-stat-card label="Total Berat Disetujui" :value="number_format($approvedWeight, 1, ',', '.').' kg'" icon="fa-solid fa-scale-balanced" tone="emerald" />
-            <x-stat-card label="Total Poin Diperoleh" :value="number_format($approvedPoints, 0, ',', '.')" icon="fa-solid fa-coins" tone="lime" />
-            <x-stat-card label="Total Pengajuan" :value="number_format($deposits->total(), 0, ',', '.')" icon="fa-solid fa-clipboard-list" tone="sky" />
+            <x-stat-card label="Total Berat Disetujui" :value="number_format($approvedWeight, 1, ',', '.').' kg'" icon="scale-balanced" tone="emerald" />
+            <x-stat-card label="Total Poin Diperoleh" :value="number_format($approvedPoints, 0, ',', '.')" icon="coins" tone="lime" />
+            <x-stat-card label="Total Pengajuan" :value="number_format($deposits->total(), 0, ',', '.')" icon="clipboard-list" tone="sky" />
         </div>
 
         @if ($deposits->isEmpty())
-            <x-empty-state icon="fa-solid fa-recycle" title="Belum ada setoran sampah" description="Mulai ajukan setoran sampah Anda dan kumpulkan poin untuk ditukarkan dengan produk daur ulang.">
+            <x-empty-state icon="recycle" title="Belum ada setoran sampah" description="Mulai ajukan setoran sampah Anda dan kumpulkan poin untuk ditukarkan dengan produk daur ulang.">
                 <a href="{{ route('deposits.create') }}" class="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep">
                     <x-icon name="plus" class="h-4 w-4" /> Setor Sampah Sekarang
                 </a>
@@ -42,7 +42,7 @@
                                     <td class="whitespace-nowrap px-5 py-4 text-muted">{{ $deposit->created_at->translatedFormat('d M Y') }}</td>
                                     <td class="px-5 py-4">
                                         <div class="flex items-center gap-2.5">
-                                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-muted-pill text-lg"><i class="{{ $deposit->wasteCategory->icon }}" aria-hidden="true"></i></span>
+                                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-muted-pill text-lg"><x-icon :name="$deposit->wasteCategory->icon" class="h-4 w-4" /></span>
                                             <span class="font-semibold text-ink">{{ $deposit->wasteCategory->name }}</span>
                                         </div>
                                     </td>

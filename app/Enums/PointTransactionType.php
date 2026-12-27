@@ -24,11 +24,11 @@ enum PointTransactionType: string
     public function icon(): string
     {
         return match ($this) {
-            self::Deposit => 'fa-solid fa-recycle',
-            self::Redemption => 'fa-solid fa-gift',
-            self::Refund => 'fa-solid fa-rotate-left',
-            self::Event => 'fa-solid fa-tree',
-            self::Adjustment => 'fa-solid fa-gear',
+            self::Deposit => 'recycle',
+            self::Redemption => 'gift',
+            self::Refund => 'rotate-left',
+            self::Event => 'tree',
+            self::Adjustment => 'gear',
         };
     }
 }

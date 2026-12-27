@@ -11,7 +11,7 @@
         </div>
 
         @if ($categories->isEmpty())
-            <x-empty-state icon="fa-solid fa-tags" title="Belum ada kategori sampah" description="Tambahkan kategori sampah pertama agar pengguna dapat mengajukan setoran.">
+            <x-empty-state icon="tag" title="Belum ada kategori sampah" description="Tambahkan kategori sampah pertama agar pengguna dapat mengajukan setoran.">
                 <a href="{{ route('admin.categories.create') }}" class="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-deep">
                     <x-icon name="plus" class="h-4 w-4" /> Tambah Kategori
                 </a>
@@ -33,7 +33,7 @@
                                 <tr class="hover:bg-cream">
                                     <td class="px-5 py-4">
                                         <div class="flex items-center gap-3">
-                                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-xl"><i class="{{ $category->icon }}" aria-hidden="true"></i></span>
+                                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-xl"><x-icon :name="$category->icon" class="h-5 w-5" /></span>
                                             <div class="min-w-0">
                                                 <p class="font-semibold text-ink">{{ $category->name }}</p>
                                                 <p class="max-w-md truncate text-xs text-muted">{{ $category->description ?: '—' }}</p>

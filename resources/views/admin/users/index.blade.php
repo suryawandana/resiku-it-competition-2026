@@ -6,7 +6,7 @@
         </div>
 
         @if ($users->isEmpty())
-            <x-empty-state icon="fa-solid fa-users" title="Belum ada pengguna terdaftar" description="Pengguna yang mendaftar melalui halaman registrasi akan muncul di sini." />
+            <x-empty-state icon="users" title="Belum ada pengguna terdaftar" description="Pengguna yang mendaftar melalui halaman registrasi akan muncul di sini." />
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">

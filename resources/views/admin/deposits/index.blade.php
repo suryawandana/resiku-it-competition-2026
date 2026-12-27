@@ -25,7 +25,7 @@
         </div>
 
         @if ($deposits->isEmpty())
-            <x-empty-state icon="fa-solid fa-inbox" title="Tidak ada setoran pada filter ini" description="Setoran baru dari pengguna akan muncul di sini untuk diverifikasi." />
+            <x-empty-state icon="inbox" title="Tidak ada setoran pada filter ini" description="Setoran baru dari pengguna akan muncul di sini untuk diverifikasi." />
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
@@ -50,7 +50,7 @@
                                     </td>
                                     <td class="px-4 py-4">
                                         <span class="inline-flex items-center gap-2 text-ink">
-                                            <span class="text-lg"><i class="{{ $deposit->wasteCategory->icon }}" aria-hidden="true"></i></span>
+                                            <x-icon :name="$deposit->wasteCategory->icon" class="h-4 w-4" />
                                             {{ $deposit->wasteCategory->name }}
                                         </span>
                                     </td>

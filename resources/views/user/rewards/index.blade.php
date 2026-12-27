@@ -19,7 +19,7 @@
         @endif
 
         @if ($rewards->isEmpty())
-            <x-empty-state icon="fa-solid fa-gift" title="Belum ada hadiah tersedia" description="Admin sedang menyiapkan katalog hadiah daur ulang. Silakan kembali lagi nanti." />
+            <x-empty-state icon="gift" title="Belum ada hadiah tersedia" description="Admin sedang menyiapkan katalog hadiah daur ulang. Silakan kembali lagi nanti." />
         @else
             <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($rewards as $reward)
@@ -112,7 +112,7 @@
                 <div class="flex items-center gap-3">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-butter text-forest-deep">
                         <img id="redeem-image" alt="" class="hidden h-full w-full object-cover">
-                        <i id="redeem-icon" class="fa-solid fa-image text-xl" aria-hidden="true"></i>
+                        <span id="redeem-icon"><x-icon name="image" class="h-5 w-5" /></span>
                     </span>
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-forest">Konfirmasi Penukaran</p>
@@ -177,7 +177,7 @@
                 <div class="flex items-center gap-3">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-butter text-forest-deep">
                         <img id="buy-image" alt="" class="hidden h-full w-full object-cover">
-                        <i id="buy-icon" class="fa-solid fa-image text-xl" aria-hidden="true"></i>
+                        <span id="buy-icon"><x-icon name="image" class="h-5 w-5" /></span>
                     </span>
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-forest">Konfirmasi Pembelian</p>
@@ -214,7 +214,7 @@
                             <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-hairline p-3 transition hover:border-forest/30 has-[:checked]:border-forest has-[:checked]:bg-butter has-[:checked]:ring-2 has-[:checked]:ring-forest/15">
                                 <input type="radio" name="payment_method" value="{{ $method->value }}" class="mt-1 h-4 w-4 accent-forest border-hairline-strong text-forest focus:ring-forest" @checked($loop->first)>
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-butter text-forest">
-                                    <i class="{{ $method->icon() }}" aria-hidden="true"></i>
+                                    <x-icon :name="$method->icon()" class="h-4 w-4" />
                                 </span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block text-sm font-semibold text-ink">{{ $method->label() }}</span>

@@ -13,7 +13,7 @@ test('an admin can create update and delete a waste category', function () {
 
     $this->actingAs($admin)->post(route('admin.categories.store'), [
         'name' => 'Kardus Bekas',
-        'icon' => 'fa-solid fa-box',
+        'icon' => 'box-open',
         'unit' => 'kg',
         'points_per_unit' => 350,
         'description' => 'Kardus kering.',
@@ -25,7 +25,7 @@ test('an admin can create update and delete a waste category', function () {
 
     $this->actingAs($admin)->put(route('admin.categories.update', $category), [
         'name' => 'Kardus & Kertas',
-        'icon' => 'fa-solid fa-box',
+        'icon' => 'box-open',
         'unit' => 'kg',
         'points_per_unit' => 300,
         'description' => 'Kardus dan kertas kering.',
@@ -65,12 +65,12 @@ test('a category requires valid input', function () {
     expect(WasteCategory::count())->toBe(0);
 });
 
-test('icon fields must use valid Font Awesome classes', function () {
+test('category icon must be one of the available local icons', function () {
     $admin = User::factory()->admin()->create();
 
     $this->actingAs($admin)->post(route('admin.categories.store'), [
         'name' => 'Kardus Bekas',
-        'icon' => '📦',
+        'icon' => 'tidak-ada',
         'unit' => 'kg',
         'points_per_unit' => 350,
     ])->assertSessionHasErrors('icon');

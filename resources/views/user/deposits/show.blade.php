@@ -7,7 +7,7 @@
         <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
             <div class="flex flex-col justify-between gap-4 border-b border-hairline p-5 sm:flex-row sm:items-center sm:p-6">
                 <div class="flex items-center gap-4">
-                    <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-butter text-3xl"><i class="{{ $deposit->wasteCategory->icon }}" aria-hidden="true"></i></span>
+                    <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-butter text-3xl"><x-icon :name="$deposit->wasteCategory->icon" class="h-6 w-6" /></span>
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-[#A9A59A]">Setoran #{{ str_pad((string) $deposit->id, 4, '0', STR_PAD_LEFT) }}</p>
                         <h2 class="mt-0.5 text-xl font-semibold text-ink">{{ $deposit->wasteCategory->name }}</h2>

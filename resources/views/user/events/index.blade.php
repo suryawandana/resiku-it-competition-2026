@@ -6,7 +6,7 @@
         </div>
 
         @if ($events->isEmpty())
-            <x-empty-state icon="fa-solid fa-tree" title="Belum ada event mendatang" description="Admin belum menjadwalkan event komunitas baru. Silakan kembali lagi nanti." />
+            <x-empty-state icon="tree" title="Belum ada event mendatang" description="Admin belum menjadwalkan event komunitas baru. Silakan kembali lagi nanti." />
         @else
             <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 @foreach ($events as $event)

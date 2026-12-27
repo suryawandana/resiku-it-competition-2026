@@ -19,7 +19,7 @@ class WasteCategoryFactory extends Factory
     {
         return [
             'name' => fake()->unique()->word(),
-            'icon' => 'fa-solid fa-recycle',
+            'icon' => 'recycle',
             'unit' => 'kg',
             'points_per_unit' => fake()->numberBetween(200, 1000),
             'description' => fake()->sentence(),

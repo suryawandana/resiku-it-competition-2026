@@ -14,10 +14,14 @@
     </div>
 
     <div>
-        <label for="icon" class="mb-1.5 block text-sm font-semibold text-ink">Ikon (Font Awesome)</label>
-        <input id="icon" name="icon" type="text" value="{{ old('icon', $category->icon) }}" required maxlength="60" placeholder="fa-solid fa-recycle"
-               class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 font-mono text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
-        <p class="mt-1.5 text-xs text-muted">Gunakan kelas Font Awesome, contoh: <code class="rounded bg-muted-pill px-1.5 py-0.5 font-mono text-[11px]">fa-solid fa-recycle</code></p>
+        <label for="icon" class="mb-1.5 block text-sm font-semibold text-ink">Ikon Kategori</label>
+        <select id="icon" name="icon" required
+                class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
+            @foreach (config('icons.categories') as $value => $label)
+                <option value="{{ $value }}" @selected(old('icon', $category->icon ?? 'recycle') === $value)>{{ $label }}</option>
+            @endforeach
+        </select>
+        <p class="mt-1.5 text-xs text-muted">Ikon diambil dari koleksi SVG lokal aplikasi.</p>
         @error('icon') <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p> @enderror
     </div>
 
