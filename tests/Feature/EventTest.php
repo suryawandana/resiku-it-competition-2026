@@ -151,7 +151,7 @@ test('a user cannot cancel a registration after the event has started', function
     expect($registration->fresh()->status)->toBe(EventRegistrationStatus::Registered);
 });
 
-test('an admin cannot record attendance before the event has started', function () {
+test('an admin can record attendance even before the event has started', function () {
     $admin = User::factory()->admin()->create();
     $user = User::factory()->create(['points' => 0]);
     $event = Event::factory()->create(['points_reward' => 300, 'starts_at' => now()->addDay()]);
@@ -160,10 +160,11 @@ test('an admin cannot record attendance before the event has started', function 
     $this->actingAs($admin)
         ->post(route('admin.events.participants.attend', [$event, $registration]))
         ->assertRedirect(route('admin.events.show', $event))
-        ->assertSessionHas('error');
+        ->assertSessionHas('success');
 
-    expect($registration->fresh()->status)->toBe(EventRegistrationStatus::Registered)
-        ->and($user->fresh()->points)->toBe(0);
+    expect($registration->fresh()->status)->toBe(EventRegistrationStatus::Attended)
+        ->and($registration->fresh()->attended_by)->toBe($admin->id)
+        ->and($user->fresh()->points)->toBe(300);
 });
 
 test('past events are shown in the history tab instead of the upcoming tab', function () {

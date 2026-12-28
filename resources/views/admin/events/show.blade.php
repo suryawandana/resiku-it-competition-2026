@@ -73,18 +73,12 @@
                                     </td>
                                     <td class="whitespace-nowrap py-3.5 text-right">
                                         @if ($registration->status->value === 'registered')
-                                            @if ($event->hasStarted())
-                                                <form method="POST" action="{{ route('admin.events.participants.attend', [$event, $registration]) }}" data-confirm="Catat kehadiran {{ $registration->user->name }} dan berikan {{ number_format($event->points_reward, 0, ',', '.') }} poin?" data-confirm-title="Catat Kehadiran" data-confirm-action="Ya, Catat Kehadiran" data-confirm-tone="primary">
-                                                    @csrf
-                                                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-forest-deep">
-                                                        <x-icon name="check-circle" class="h-4 w-4" /> Catat Kehadiran
-                                                    </button>
-                                                </form>
-                                            @else
-                                                <span class="inline-flex items-center gap-1 text-xs text-muted">
-                                                    <x-icon name="clock" class="h-3.5 w-3.5" /> Event belum dimulai
-                                                </span>
-                                            @endif
+                                            <form method="POST" action="{{ route('admin.events.participants.attend', [$event, $registration]) }}" data-confirm="Catat kehadiran {{ $registration->user->name }} dan berikan {{ number_format($event->points_reward, 0, ',', '.') }} poin?" data-confirm-title="Catat Kehadiran" data-confirm-action="Ya, Catat Kehadiran" data-confirm-tone="primary">
+                                                @csrf
+                                                <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-forest-deep">
+                                                    <x-icon name="check-circle" class="h-4 w-4" /> Catat Kehadiran
+                                                </button>
+                                            </form>
                                         @elseif ($registration->status->value === 'attended')
                                             <p class="text-xs text-muted">{{ user_time($registration->attended_at, 'd M Y · H:i') }}</p>
                                             <p class="mt-0.5 text-xs text-muted">oleh {{ $registration->attendedBy?->name ?? 'Admin' }}</p>
