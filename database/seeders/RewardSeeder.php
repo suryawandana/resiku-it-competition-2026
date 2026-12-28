@@ -20,6 +20,7 @@ class RewardSeeder extends Seeder
             ['name' => 'Rak Buku', 'category' => 'Furnitur', 'image' => 'rewards/rak-buku.jpg', 'points_cost' => 3200, 'price' => 110000, 'stock' => 6, 'description' => 'Rak buku minimalis dari kayu palet bekas yang dipoles halus.'],
             ['name' => 'Meja Plastik', 'category' => 'Furnitur', 'image' => 'rewards/meja-plastik.jpg', 'points_cost' => 4000, 'price' => 140000, 'stock' => 5, 'description' => 'Meja kopi bergaya industrial dari kayu palet bekas berkualitas.'],
             ['name' => 'Tempat Sampah Plastik', 'category' => 'Kebutuhan Rumah', 'image' => 'rewards/tempat-sampah-plastik.jpg', 'points_cost' => 900, 'price' => 20000, 'stock' => 25, 'description' => 'Tempat sampah dari ember plastik daur ulang untuk rumah tangga.'],
+            ['name' => 'Pupuk Organik', 'category' => 'Pertanian', 'image' => 'rewards/pupuk-organik.jpg', 'points_cost' => 700, 'price' => 15000, 'stock' => 30, 'description' => 'Pupuk organik hasil pengolahan sampah organik rumah tangga yang ramah lingkungan untuk tanaman hias dan kebun.'],
         ];
 
         foreach ($rewards as $reward) {

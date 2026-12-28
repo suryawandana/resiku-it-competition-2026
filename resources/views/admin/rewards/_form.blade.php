@@ -17,7 +17,7 @@
         <label for="category" class="mb-1.5 block text-sm font-semibold text-ink">Kategori</label>
         <select id="category" name="category" required
                 class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
-            @foreach (['Furnitur', 'Dekorasi', 'Aksesoris', 'Kebutuhan Rumah', 'Lainnya'] as $category)
+            @foreach (['Furnitur', 'Dekorasi', 'Aksesoris', 'Kebutuhan Rumah', 'Pertanian', 'Lainnya'] as $category)
                 <option value="{{ $category }}" @selected(old('category', $reward->category) === $category)>{{ $category }}</option>
             @endforeach
         </select>

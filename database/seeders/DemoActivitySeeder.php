@@ -176,8 +176,8 @@ class DemoActivitySeeder extends Seeder
     private function seedRedemptions(User $admin, array $users, Collection $rewards): void
     {
         $this->seedRedemption($admin, $rewards, $users['budi'], 'Pot Bunga', 1, RedemptionStatus::Approved, 'Akan diambil hari Sabtu.', 'Sudah diambil di kantor bank sampah.');
-        $this->seedRedemption($admin, $rewards, $users['siti'], 'Tas Anyaman', 1, RedemptionStatus::Pending, 'Mohon dikabari jika sudah siap.');
-        $this->seedRedemption($admin, $rewards, $users['andi'], 'Meja Kopi', 1, RedemptionStatus::Approved, null, 'Dijadwalkan pengiriman minggu depan.');
+        $this->seedRedemption($admin, $rewards, $users['siti'], 'Tas Plastik', 1, RedemptionStatus::Pending, 'Mohon dikabari jika sudah siap.');
+        $this->seedRedemption($admin, $rewards, $users['andi'], 'Meja Plastik', 1, RedemptionStatus::Approved, null, 'Dijadwalkan pengiriman minggu depan.');
     }
 
     /**
