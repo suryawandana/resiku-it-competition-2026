@@ -19,7 +19,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[640px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-5 py-3.5">Hadiah</th>

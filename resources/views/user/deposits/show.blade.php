@@ -11,7 +11,7 @@
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-[#A9A59A]">Setoran #{{ str_pad((string) $deposit->id, 4, '0', STR_PAD_LEFT) }}</p>
                         <h2 class="mt-0.5 text-xl font-semibold text-ink">{{ $deposit->wasteCategory->name }}</h2>
-                        <p class="text-sm text-muted">Diajukan {{ $deposit->created_at->translatedFormat('d F Y · H:i') }}</p>
+                        <p class="text-sm text-muted">Diajukan {{ user_time($deposit->created_at, 'd F Y · H:i') }}</p>
                     </div>
                 </div>
                 <x-status-badge :label="$deposit->status->label()" :classes="$deposit->status->badgeClasses()" class="self-start sm:self-center" />
@@ -32,8 +32,8 @@
                 </div>
                 <div class="rounded-xl bg-muted-pill p-4">
                     <p class="text-xs font-medium uppercase tracking-wider text-[#A9A59A]">Diverifikasi</p>
-                    <p class="mt-1 text-lg font-semibold text-ink">{{ $deposit->reviewed_at ? $deposit->reviewed_at->translatedFormat('d M Y') : '—' }}</p>
-                    <p class="mt-0.5 text-xs text-muted">{{ $deposit->reviewer?->name ?? 'Belum diverifikasi' }}</p>
+                    <p class="mt-1 text-lg font-semibold text-ink">{{ $deposit->reviewed_at ? user_time($deposit->reviewed_at, 'd M Y') : '—' }}</p>
+                    <p class="mt-0.5 text-xs text-muted">{{ $deposit->reviewer ? 'oleh '.$deposit->reviewer->name : 'Belum diverifikasi' }}</p>
                 </div>
             </div>
 
@@ -58,7 +58,7 @@
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-xs font-semibold text-white">1</span>
                     <div>
                         <p class="text-sm font-semibold text-ink">Pengajuan dikirim</p>
-                        <p class="text-xs text-muted">{{ $deposit->created_at->translatedFormat('d F Y · H:i') }}</p>
+                        <p class="text-xs text-muted">{{ user_time($deposit->created_at, 'd F Y · H:i') }}</p>
                     </div>
                 </li>
                 <li class="flex gap-3">
@@ -70,7 +70,11 @@
                             {{ $deposit->status->value === 'pending' ? 'Menunggu verifikasi admin' : ($deposit->status->value === 'approved' ? 'Setoran disetujui & poin diberikan' : 'Setoran ditolak') }}
                         </p>
                         <p class="text-xs text-muted">
-                            {{ $deposit->status->value === 'pending' ? 'Bawa sampah Anda ke bank sampah untuk ditimbang.' : ($deposit->reviewed_at?->translatedFormat('d F Y · H:i') ?? '') }}
+                            @if ($deposit->status->value === 'pending')
+                                Bawa sampah Anda ke bank sampah untuk ditimbang.
+                            @else
+                                {{ $deposit->status->value === 'approved' ? 'Disetujui' : 'Ditolak' }} oleh {{ $deposit->reviewer?->name ?? 'Admin' }} · {{ user_time($deposit->reviewed_at, 'd F Y · H:i') }}
+                            @endif
                         </p>
                     </div>
                 </li>

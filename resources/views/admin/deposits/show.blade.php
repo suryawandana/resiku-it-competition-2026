@@ -17,7 +17,7 @@
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-[#A9A59A]">Setoran #{{ str_pad((string) $deposit->id, 4, '0', STR_PAD_LEFT) }}</p>
                                 <h2 class="mt-0.5 text-xl font-semibold text-ink">{{ $deposit->wasteCategory->name }}</h2>
-                                <p class="text-sm text-muted">Diajukan {{ $deposit->created_at->translatedFormat('d F Y · H:i') }}</p>
+                                <p class="text-sm text-muted">Diajukan {{ user_time($deposit->created_at, 'd F Y · H:i') }}</p>
                             </div>
                         </div>
                         <x-status-badge :label="$deposit->status->label()" :classes="$deposit->status->badgeClasses()" class="self-start sm:self-center" />
@@ -45,7 +45,7 @@
                             <div class="rounded-xl bg-muted-pill p-4 sm:col-span-2">
                                 <dt class="text-xs font-medium uppercase tracking-wider text-[#A9A59A]">Hasil Verifikasi</dt>
                                 <dd class="mt-1 text-sm text-ink">
-                                    Diproses oleh {{ $deposit->reviewer?->name ?? 'Sistem' }} pada {{ $deposit->reviewed_at->translatedFormat('d F Y · H:i') }}.
+                                    Diverifikasi oleh {{ $deposit->reviewer?->name ?? 'Sistem' }} pada {{ user_time($deposit->reviewed_at, 'd F Y · H:i') }}.
                                     @if ($deposit->status->value === 'approved')
                                         Poin diberikan: <span class="font-semibold text-forest">+{{ number_format($deposit->points_awarded, 0, ',', '.') }} poin</span>.
                                     @endif

@@ -33,7 +33,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[640px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-3 py-3.5">Produk &amp; Pembeli</th>
@@ -46,17 +46,12 @@
                             @foreach ($purchases as $purchase)
                                 <tr class="align-top hover:bg-cream">
                                     <td class="px-3 py-4">
-                                        <div class="flex items-start gap-2.5">
-                                            <span class="flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
-                                            <div class="min-w-0">
-                                                <p class="font-semibold text-ink">{{ $purchase->reward->name }}</p>
-                                                <p class="mt-0.5 text-xs text-muted">{{ $purchase->code() }} · {{ $purchase->quantity }}x · stok {{ $purchase->reward->stock }}</p>
-                                                <p class="mt-1 text-xs text-muted"><span class="font-semibold text-ink">{{ $purchase->user->name }}</span> · {{ $purchase->user->email }}</p>
-                                                @if ($purchase->notes)
-                                                    <p class="mt-0.5 text-xs text-muted">Catatan: {{ $purchase->notes }}</p>
-                                                @endif
-                                            </div>
-                                        </div>
+                                        <p class="font-semibold text-ink">{{ $purchase->reward->name }}</p>
+                                        <p class="mt-0.5 text-xs text-muted">{{ $purchase->code() }} · {{ $purchase->quantity }}x · stok {{ $purchase->reward->stock }}</p>
+                                        <p class="mt-1 text-xs text-muted"><span class="font-semibold text-ink">{{ $purchase->user->name }}</span> · {{ $purchase->user->email }}</p>
+                                        @if ($purchase->notes)
+                                            <p class="mt-0.5 text-xs text-muted">Catatan: {{ $purchase->notes }}</p>
+                                        @endif
                                     </td>
                                     <td class="whitespace-nowrap px-3 py-4">
                                         <p class="font-semibold text-ink">Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</p>
@@ -67,7 +62,7 @@
                                     </td>
                                     <td class="px-3 py-4">
                                         <x-status-badge :label="$purchase->status->label()" :classes="$purchase->status->badgeClasses()" />
-                                        <p class="mt-1.5 text-xs text-muted">{{ $purchase->created_at->translatedFormat('d M Y · H:i') }}</p>
+                                        <p class="mt-1.5 text-xs text-muted">{{ user_time($purchase->created_at, 'd M Y · H:i') }}</p>
                                         @if ($purchase->admin_notes)
                                             <p class="mt-1 max-w-[11rem] text-xs text-muted">{{ $purchase->admin_notes }}</p>
                                         @endif
@@ -91,7 +86,8 @@
                                                 </form>
                                             </div>
                                         @else
-                                            <span class="text-xs text-muted">{{ $purchase->processed_at?->translatedFormat('d M Y · H:i') }}</span>
+                                            <p class="text-xs text-muted">{{ user_time($purchase->processed_at, 'd M Y · H:i') }}</p>
+                                            <p class="mt-0.5 text-xs text-muted">oleh {{ $purchase->processor?->name ?? 'Admin' }}</p>
                                         @endif
                                     </td>
                                 </tr>

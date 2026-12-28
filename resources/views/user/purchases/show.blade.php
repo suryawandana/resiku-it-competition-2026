@@ -9,7 +9,7 @@
                 <div class="flex items-center gap-4">
                     <span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
                     <div>
-                        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#A9A59A]">{{ $purchase->code() }} · {{ $purchase->created_at->translatedFormat('d F Y · H:i') }}</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#A9A59A]">{{ $purchase->code() }} · {{ user_time($purchase->created_at, 'd F Y · H:i') }}</p>
                         <h2 class="mt-0.5 text-xl font-semibold text-ink">{{ $purchase->reward->name }}</h2>
                         <p class="text-sm text-muted">{{ $purchase->quantity }}x @ Rp {{ number_format($purchase->reward->price, 0, ',', '.') }}</p>
                     </div>
@@ -91,7 +91,7 @@
                                 <div>
                                     <p class="text-base font-semibold text-ink">Bayar di Tempat</p>
                                     <p class="mt-1 text-sm leading-relaxed text-muted">
-                                        Datang ke <span class="font-semibold text-ink">Bank Sampah Resiku, Jl. Melati No. 12, Bandung</span>, lalu tunjukkan kode pesanan <span class="font-mono font-semibold text-ink">{{ $purchase->code() }}</span> ke admin dan bayar tunai sebesar
+                                        Datang ke <span class="font-semibold text-ink">{{ config('site.bank.name') }}, {{ config('site.bank.address') }}</span>, lalu tunjukkan kode pesanan <span class="font-mono font-semibold text-ink">{{ $purchase->code() }}</span> ke admin dan bayar tunai sebesar
                                         <span class="font-semibold text-forest-deep">Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</span>.
                                     </p>
                                 </div>
@@ -112,8 +112,8 @@
                     <div>
                         <p class="font-semibold text-ink">Pembayaran terkonfirmasi!</p>
                         <p class="mt-1 text-sm leading-relaxed text-forest-deep">
-                            Pembayaran sebesar Rp {{ number_format($purchase->total_price, 0, ',', '.') }} telah dikonfirmasi admin pada {{ $purchase->processed_at?->translatedFormat('d F Y · H:i') }}.
-                            Silakan ambil produk Anda di Bank Sampah Resiku, Jl. Melati No. 12, Bandung dengan menunjukkan kode pesanan <span class="font-mono font-semibold">{{ $purchase->code() }}</span>.
+                            Pembayaran sebesar Rp {{ number_format($purchase->total_price, 0, ',', '.') }} telah dikonfirmasi oleh {{ $purchase->processor?->name ?? 'Admin' }} pada {{ user_time($purchase->processed_at, 'd F Y · H:i') }}.
+                            Silakan ambil produk Anda di {{ config('site.bank.name') }}, {{ config('site.bank.address') }} dengan menunjukkan kode pesanan <span class="font-mono font-semibold">{{ $purchase->code() }}</span>.
                         </p>
                     </div>
                 </div>
@@ -128,6 +128,9 @@
                             <p class="mt-1 text-sm leading-relaxed text-rose-900">
                                 {{ $purchase->admin_notes ?: 'Pembayaran tidak dapat dikonfirmasi. Silakan hubungi admin Bank Sampah Resiku.' }}
                             </p>
+                            @if ($purchase->processor)
+                                <p class="mt-1.5 text-xs text-rose-800/80">Ditolak oleh {{ $purchase->processor->name }} · {{ user_time($purchase->processed_at, 'd F Y · H:i') }}</p>
+                            @endif
                         </div>
                     </div>
                     <a href="{{ route('rewards.index') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-rose-700 ring-1 ring-inset ring-rose-200 hover:bg-rose-100">
@@ -144,7 +147,7 @@
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-xs font-semibold text-white">1</span>
                     <div>
                         <p class="text-sm font-semibold text-ink">Pesanan dibuat</p>
-                        <p class="text-xs text-muted">{{ $purchase->created_at->translatedFormat('d F Y · H:i') }} · Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</p>
+                        <p class="text-xs text-muted">{{ user_time($purchase->created_at, 'd F Y · H:i') }} · Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</p>
                     </div>
                 </li>
                 <li class="flex gap-3">
@@ -156,7 +159,11 @@
                             {{ $purchase->status->value === 'pending' ? 'Menunggu pembayaran & verifikasi admin' : ($purchase->status->value === 'paid' ? 'Pembayaran dikonfirmasi' : 'Pesanan ditolak') }}
                         </p>
                         <p class="text-xs text-muted">
-                            {{ $purchase->status->value === 'pending' ? 'Selesaikan pembayaran sesuai instruksi di atas.' : ($purchase->processed_at?->translatedFormat('d F Y · H:i') ?? '') }}
+                            @if ($purchase->status->value === 'pending')
+                                Selesaikan pembayaran sesuai instruksi di atas.
+                            @else
+                                {{ user_time($purchase->processed_at, 'd F Y · H:i') }} · oleh {{ $purchase->processor?->name ?? 'Admin' }}
+                            @endif
                         </p>
                     </div>
                 </li>

@@ -18,7 +18,7 @@ class PurchaseController extends Controller
     public function index(Request $request): View
     {
         $purchases = $request->user()->purchases()
-            ->with('reward')
+            ->with(['reward', 'processor'])
             ->latest()
             ->paginate(8);
 

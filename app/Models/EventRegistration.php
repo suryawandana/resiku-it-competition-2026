@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['event_id', 'user_id', 'status', 'points_awarded', 'attended_at'])]
+#[Fillable(['event_id', 'user_id', 'status', 'points_awarded', 'attended_at', 'attended_by'])]
 class EventRegistration extends Model
 {
     /** @use HasFactory<EventRegistrationFactory> */
@@ -41,5 +41,13 @@ class EventRegistration extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function attendedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'attended_by');
     }
 }

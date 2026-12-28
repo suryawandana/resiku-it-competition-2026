@@ -111,7 +111,6 @@
                     <div class="mt-4 divide-y divide-hairline">
                         @foreach ($latestPendingPurchases as $purchase)
                             <div class="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
-                                <span class="flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-ink">{{ $purchase->user->name }}</p>
                                     <p class="truncate text-xs text-muted">{{ $purchase->quantity }}x {{ $purchase->reward->name }} · Rp {{ number_format($purchase->total_price, 0, ',', '.') }} · {{ $purchase->payment_method->label() }}</p>
@@ -171,10 +170,9 @@
                     <div class="mt-4 divide-y divide-hairline">
                         @foreach ($upcomingEvents as $event)
                             <a href="{{ route('admin.events.show', $event) }}" class="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
-                                <span class="flex h-10 w-14 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$event->image" :alt="$event->title" /></span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-ink">{{ $event->title }}</p>
-                                    <p class="truncate text-xs text-muted">{{ $event->starts_at->translatedFormat('d M Y · H:i') }} · {{ $event->location }}</p>
+                                    <p class="truncate text-xs text-muted">{{ user_time($event->starts_at, 'd M Y · H:i') }} · {{ $event->location }}</p>
                                 </div>
                                 <span class="shrink-0 rounded-full bg-muted-pill px-2.5 py-1 text-xs font-semibold tabular-nums text-ink">
                                     {{ $event->registeredCount() }}{{ $event->quota ? '/'.$event->quota : '' }} peserta

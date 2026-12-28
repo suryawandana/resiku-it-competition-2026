@@ -12,6 +12,7 @@
         ['route' => 'purchases.index', 'active' => 'purchases.index|purchases.show', 'label' => 'Pembelian Saya', 'icon' => 'cart'],
         ['route' => 'events.index', 'active' => 'events.index|events.show', 'label' => 'Event Komunitas', 'icon' => 'calendar'],
         ['route' => 'points.index', 'active' => 'points.index', 'label' => 'Riwayat Poin', 'icon' => 'coins'],
+        ['route' => 'profile.edit', 'active' => 'profile.edit', 'label' => 'Pengaturan', 'icon' => 'gear'],
     ];
 
     $adminMenu = [
@@ -23,13 +24,14 @@
         ['route' => 'admin.purchases.index', 'active' => 'admin.purchases.*', 'label' => 'Pembelian Produk', 'icon' => 'cart'],
         ['route' => 'admin.events.index', 'active' => 'admin.events.*', 'label' => 'Event Komunitas', 'icon' => 'calendar'],
         ['route' => 'admin.users.index', 'active' => 'admin.users.*', 'label' => 'Pengguna', 'icon' => 'users'],
+        ['route' => 'profile.edit', 'active' => 'profile.edit', 'label' => 'Pengaturan', 'icon' => 'gear'],
     ];
 
     $menu = $user->isAdmin() ? $adminMenu : $userMenu;
 @endphp
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-timezone="{{ user_timezone() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,9 +75,13 @@
 
         <div class="p-3">
             <div class="mt-2 flex items-center gap-3 rounded-2xl bg-muted-pill p-2.5">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-butter text-sm font-semibold text-forest-deep ring-1 ring-inset ring-hairline-strong/60">
-                    {{ strtoupper(mb_substr($user->name, 0, 1)) }}
-                </div>
+                @if ($user->avatar)
+                    <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" class="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-inset ring-hairline-strong/60">
+                @else
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-butter text-sm font-semibold text-forest-deep ring-1 ring-inset ring-hairline-strong/60">
+                        {{ strtoupper(mb_substr($user->name, 0, 1)) }}
+                    </div>
+                @endif
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-[13px] font-semibold text-ink">{{ $user->name }}</p>
                     <p class="truncate text-[11.5px] text-muted">{{ $user->role->label() }}</p>
@@ -109,9 +115,13 @@
                     </a>
                 @endunless
                 <div class="hidden items-center gap-2.5 sm:flex">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">
-                        {{ strtoupper(mb_substr($user->name, 0, 1)) }}
-                    </div>
+                    @if ($user->avatar)
+                        <img src="{{ $user->avatarUrl() }}" alt="{{ $user->name }}" class="h-9 w-9 rounded-full object-cover">
+                    @else
+                        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">
+                            {{ strtoupper(mb_substr($user->name, 0, 1)) }}
+                        </div>
+                    @endif
                     <div class="leading-tight">
                         <p class="max-w-[10rem] truncate text-[13px] font-semibold text-ink">{{ $user->name }}</p>
                         <p class="text-[11.5px] text-muted">{{ $user->role->label() }}</p>

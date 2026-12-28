@@ -38,70 +38,110 @@
                 </div>
             </div>
 
-            {{-- Illustration card --}}
+            {{-- Illustration / account card --}}
             <div class="relative mx-auto w-full max-w-md lg:max-w-none">
                 <div class="relative rounded-3xl border border-hairline bg-white p-6 shadow-float">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted">Saldo Poin Anda</p>
-                            <p class="mt-1.5 text-[40px] font-semibold leading-none tracking-tight tabular-nums text-ink">2.450 <span class="text-base font-semibold text-forest">poin</span></p>
-                        </div>
-                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-butter text-xl text-forest-deep">
-                            <x-icon name="coins" class="h-6 w-6" />
-                        </span>
-                    </div>
-
-                    <div class="mt-6 space-y-3">
-                        <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
-                                <x-icon name="recycle" class="h-5 w-5" />
-                            </span>
-                            <div class="flex-1">
-                                <p class="text-[13.5px] font-semibold text-ink">Setor Botol Plastik · 4,5 kg</p>
-                                <p class="text-xs text-muted">Disetujui admin · hari ini</p>
+                    @auth
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted">Saldo Poin Anda</p>
+                                <p class="mt-1.5 text-[40px] font-semibold leading-none tracking-tight tabular-nums text-ink">{{ number_format(auth()->user()->points, 0, ',', '.') }} <span class="text-base font-semibold text-forest">poin</span></p>
                             </div>
-                            <span class="text-[13.5px] font-semibold tabular-nums text-forest-deep">+2.250</span>
-                        </div>
-                        <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
-                                <x-icon name="tree" class="h-5 w-5" />
+                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-butter text-xl text-forest-deep">
+                                <x-icon name="coins" class="h-6 w-6" />
                             </span>
-                            <div class="flex-1">
-                                <p class="text-[13.5px] font-semibold text-ink">Event Tanam 200 Pohon</p>
-                                <p class="text-xs text-muted">Kehadiran tercatat</p>
-                            </div>
-                            <span class="text-[13.5px] font-semibold tabular-nums text-forest-deep">+300</span>
                         </div>
-                        <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
-                                <x-icon name="chair" class="h-5 w-5" />
+
+                        <div class="mt-6 space-y-3">
+                            @forelse ($heroTransactions as $transaction)
+                                <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
+                                        <x-icon :name="$transaction->type->icon()" class="h-5 w-5" />
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="truncate text-[13.5px] font-semibold text-ink">{{ $transaction->description }}</p>
+                                        <p class="text-xs text-muted">{{ user_time($transaction->created_at, 'd M Y · H:i') }}</p>
+                                    </div>
+                                    <span class="shrink-0 text-[13.5px] font-semibold tabular-nums {{ $transaction->amount > 0 ? 'text-forest-deep' : 'text-rose-700' }}">
+                                        {{ $transaction->amount > 0 ? '+' : '−' }}{{ number_format(abs($transaction->amount), 0, ',', '.') }}
+                                    </span>
+                                </div>
+                            @empty
+                                <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
+                                        <x-icon name="recycle" class="h-5 w-5" />
+                                    </span>
+                                    <div class="flex-1">
+                                        <p class="text-[13.5px] font-semibold text-ink">Mulai setor sampah pertamamu</p>
+                                        <p class="text-xs text-muted">Kumpulkan poin dari setoran &amp; event komunitas</p>
+                                    </div>
+                                </div>
+                            @endforelse
+                        </div>
+
+                        <div class="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-muted-pill p-4">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">Tukarkan poin dengan produk daur ulang</p>
+                                <p class="mt-0.5 text-xs text-muted">Lihat katalog hadiah dan riwayat poin Anda.</p>
+                            </div>
+                            <a href="{{ route('rewards.index') }}" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-white transition hover:bg-forest-deep" aria-label="Lihat katalog hadiah">
+                                <x-icon name="arrow-right" class="h-4 w-4" />
+                            </a>
+                        </div>
+                    @else
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted">Ilustrasi Alur Poin</p>
+                                <p class="mt-1.5 text-[24px] font-semibold leading-tight tracking-tight text-ink">Dari sampah jadi manfaat</p>
+                            </div>
+                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-butter text-xl text-forest-deep">
+                                <x-icon name="recycle" class="h-6 w-6" />
                             </span>
-                            <div class="flex-1">
-                                <p class="text-[13.5px] font-semibold text-ink">Tukar Kursi Anyaman Ban Bekas</p>
-                                <p class="text-xs text-muted">Menunggu diproses</p>
+                        </div>
+
+                        <div class="mt-6 space-y-3">
+                            <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
+                                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
+                                    <x-icon name="recycle" class="h-5 w-5" />
+                                </span>
+                                <div class="flex-1">
+                                    <p class="text-[13.5px] font-semibold text-ink">Setor Botol Plastik · 4,5 kg</p>
+                                    <p class="text-xs text-muted">Disetujui admin</p>
+                                </div>
+                                <span class="text-[13.5px] font-semibold tabular-nums text-forest-deep">+2.250</span>
                             </div>
-                            <span class="text-[13.5px] font-semibold tabular-nums text-rose-700">−2.500</span>
+                            <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
+                                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
+                                    <x-icon name="tree" class="h-5 w-5" />
+                                </span>
+                                <div class="flex-1">
+                                    <p class="text-[13.5px] font-semibold text-ink">Event Tanam 200 Pohon</p>
+                                    <p class="text-xs text-muted">Kehadiran tercatat</p>
+                                </div>
+                                <span class="text-[13.5px] font-semibold tabular-nums text-forest-deep">+300</span>
+                            </div>
+                            <div class="flex items-center gap-3 rounded-2xl border border-hairline bg-cream p-3.5">
+                                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-butter text-base text-forest-deep">
+                                    <x-icon name="chair" class="h-5 w-5" />
+                                </span>
+                                <div class="flex-1">
+                                    <p class="text-[13.5px] font-semibold text-ink">Tukar Kursi Anyaman</p>
+                                    <p class="text-xs text-muted">Penukaran hadiah</p>
+                                </div>
+                                <span class="text-[13.5px] font-semibold tabular-nums text-rose-700">−2.500</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="mt-6 rounded-2xl bg-muted-pill p-4">
-                        <div class="flex items-center justify-between text-xs text-muted">
-                            <span>Target hadiah berikutnya</span>
-                            <span class="font-semibold tabular-nums text-forest-deep">2.450 / 3.200</span>
+                        <div class="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-muted-pill p-4">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">Ingin mulai mengumpulkan poin?</p>
+                                <p class="mt-0.5 text-xs text-muted">Daftar gratis dan setor sampah pertamamu.</p>
+                            </div>
+                            <a href="{{ route('register') }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white transition hover:bg-forest-deep">
+                                Daftar <x-icon name="arrow-right" class="h-3.5 w-3.5" />
+                            </a>
                         </div>
-                        <div class="mt-2 h-2 overflow-hidden rounded-full bg-white">
-                            <div class="h-full w-[76%] rounded-full bg-forest"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="absolute -bottom-5 -left-4 hidden rotate-[-4deg] rounded-2xl border border-hairline bg-white px-4 py-3 text-ink shadow-float sm:block">
-                    <p class="text-xs text-muted">Sampah terserap</p>
-                    <p class="text-[17px] font-semibold tabular-nums text-forest-deep">{{ number_format($stats['waste_kg'], 1, ',', '.') }} kg</p>
-                </div>
-                <div class="absolute -bottom-5 -right-3 hidden rotate-[4deg] rounded-2xl border border-hairline bg-white px-4 py-3 text-ink shadow-float sm:block">
-                    <p class="text-xs text-muted">Event aktif</p>
-                    <p class="text-[17px] font-semibold tabular-nums text-forest-deep">{{ $stats['events'] }} kegiatan</p>
+                    @endauth
                 </div>
             </div>
         </div>
@@ -260,7 +300,7 @@
                             <h3 class="text-[16px] font-semibold text-ink">{{ $event->title }}</h3>
                             <p class="mt-2 line-clamp-2 flex-1 text-[13.5px] leading-relaxed text-muted">{{ $event->description }}</p>
                             <div class="mt-4 space-y-2 text-[13px] text-muted">
-                                <p class="flex items-center gap-2"><x-icon name="calendar" class="h-4 w-4 text-forest" /> {{ $event->starts_at->translatedFormat('l, d F Y · H:i') }}</p>
+                                <p class="flex items-center gap-2"><x-icon name="calendar" class="h-4 w-4 text-forest" /> {{ user_time($event->starts_at, 'l, d F Y · H:i') }}</p>
                                 <p class="flex items-center gap-2"><x-icon name="map-pin" class="h-4 w-4 text-forest" /> {{ $event->location }}</p>
                             </div>
                             <div class="mt-4 flex items-center justify-between border-t border-hairline pt-4 text-xs text-muted">
@@ -272,6 +312,58 @@
                 @empty
                     <p class="text-sm text-muted">Belum ada event mendatang.</p>
                 @endforelse
+            </div>
+        </div>
+    </section>
+
+    {{-- Lokasi Bank Sampah --}}
+    <section id="lokasi" class="scroll-mt-24 border-t border-hairline py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid items-center gap-10 lg:grid-cols-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.16em] text-forest">Lokasi Bank Sampah</span>
+                    <h2 class="mt-3 text-[28px] font-semibold tracking-tight text-ink sm:text-[36px]">Kunjungi Bank Sampah Resiku</h2>
+                    <p class="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
+                        Setor sampah yang sudah Anda pilah, konsultasikan pengelolaan sampah, dan ambil hadiah daur ulang langsung di lokasi bank sampah kami.
+                    </p>
+
+                    <div class="mt-7 space-y-4">
+                        <div class="flex items-start gap-3.5 rounded-2xl border border-hairline bg-cream p-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-forest-deep">
+                                <x-icon name="map-pin" class="h-5 w-5" />
+                            </span>
+                            <div>
+                                <p class="text-[13px] font-semibold text-ink">Alamat</p>
+                                <p class="mt-0.5 text-sm leading-relaxed text-muted">{{ config('site.bank.name') }} — {{ config('site.bank.address') }}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 rounded-2xl border border-hairline bg-cream p-4">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-forest-deep">
+                                <x-icon name="recycle" class="h-5 w-5" />
+                            </span>
+                            <div>
+                                <p class="text-[13px] font-semibold text-ink">Layanan di Lokasi</p>
+                                <p class="mt-0.5 text-sm leading-relaxed text-muted">Verifikasi setoran sampah, pengambilan produk daur ulang, dan informasi event komunitas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{{ config('site.bank.maps_url') }}" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-forest/20 transition hover:bg-forest-deep">
+                        <x-icon name="map-pin" class="h-4 w-4" /> Buka di Google Maps
+                    </a>
+                </div>
+
+                <div class="overflow-hidden rounded-3xl border border-hairline bg-cream p-2 shadow-soft">
+                    <iframe
+                        src="{{ config('site.bank.maps_embed_url') }}"
+                        class="h-[340px] w-full rounded-2xl border-0 sm:h-[400px]"
+                        style="border: 0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                        title="Peta lokasi {{ config('site.bank.name') }} di {{ config('site.bank.address') }}"
+                    ></iframe>
+                </div>
             </div>
         </div>
     </section>

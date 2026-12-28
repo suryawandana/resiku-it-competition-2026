@@ -34,6 +34,8 @@ class UserFactory extends Factory
             'points' => 0,
             'phone' => '08'.fake()->numerify('##########'),
             'address' => fake()->address(),
+            'avatar' => null,
+            'timezone' => 'Asia/Makassar',
             'remember_token' => Str::random(10),
         ];
     }

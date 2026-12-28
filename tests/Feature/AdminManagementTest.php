@@ -234,5 +234,40 @@ test('the public homepage shows bank sampah information', function () {
         ->assertSee('Resiku')
         ->assertSee($categories->first()->name)
         ->assertSee($rewards->first()->name)
-        ->assertSee($event->title);
+        ->assertSee($event->title)
+        ->assertSee('Ilustrasi Alur Poin')
+        ->assertDontSee('Saldo Poin Anda');
+});
+
+test('the homepage shows the personal point balance only to logged-in users', function () {
+    $user = User::factory()->create(['points' => 4321]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertDontSee('Saldo Poin Anda');
+
+    $this->actingAs($user)->get(route('home'))
+        ->assertOk()
+        ->assertSee('Saldo Poin Anda')
+        ->assertSee('4.321');
+});
+
+test('event times are converted from the admin timezone to the app timezone', function () {
+    Storage::fake('uploads');
+    $admin = User::factory()->admin()->create(['timezone' => 'Asia/Jakarta']);
+
+    $this->actingAs($admin)->post(route('admin.events.store'), [
+        'title' => 'Event Zona Waktu',
+        'image' => UploadedFile::fake()->image('event.jpg', 960, 600),
+        'description' => 'Menguji konversi zona waktu.',
+        'location' => 'Kampus',
+        'starts_at' => '2027-01-10T08:00',
+        'quota' => 20,
+        'points_reward' => 100,
+        'is_active' => '1',
+    ])->assertRedirect(route('admin.events.index'));
+
+    $event = Event::where('title', 'Event Zona Waktu')->firstOrFail();
+
+    expect($event->starts_at->timezone('Asia/Makassar')->format('Y-m-d H:i'))->toBe('2027-01-10 09:00');
 });

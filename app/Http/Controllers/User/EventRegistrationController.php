@@ -18,9 +18,15 @@ class EventRegistrationController extends Controller
         DB::transaction(function () use ($request, $event): void {
             $lockedEvent = Event::query()->whereKey($event->getKey())->lockForUpdate()->firstOrFail();
 
-            if (! $lockedEvent->is_active || $lockedEvent->starts_at->isPast()) {
+            if (! $lockedEvent->is_active) {
                 throw ValidationException::withMessages([
-                    'event' => 'Event ini sudah tidak menerima pendaftaran.',
+                    'event' => 'Pendaftaran event ini sedang ditutup oleh admin.',
+                ]);
+            }
+
+            if ($lockedEvent->hasStarted()) {
+                throw ValidationException::withMessages([
+                    'event' => 'Pendaftaran sudah ditutup karena event telah dimulai atau sudah berlangsung.',
                 ]);
             }
 
@@ -66,23 +72,39 @@ class EventRegistrationController extends Controller
 
     public function destroy(Request $request, Event $event): RedirectResponse
     {
-        $registration = $request->user()->eventRegistrations()
-            ->where('event_id', $event->id)
-            ->firstOrFail();
+        return DB::transaction(function () use ($request, $event): RedirectResponse {
+            $lockedEvent = Event::query()->whereKey($event->getKey())->lockForUpdate()->firstOrFail();
 
-        if ($registration->status === EventRegistrationStatus::Attended) {
-            return redirect()->route('events.show', $event)
-                ->with('error', 'Kehadiran Anda sudah tercatat, pendaftaran tidak dapat dibatalkan.');
-        }
+            $registration = EventRegistration::query()
+                ->where('event_id', $lockedEvent->id)
+                ->where('user_id', $request->user()->id)
+                ->lockForUpdate()
+                ->first();
 
-        if ($registration->status === EventRegistrationStatus::Registered) {
+            if (! $registration) {
+                return redirect()->route('events.show', $event)
+                    ->with('error', 'Anda belum terdaftar pada event ini.');
+            }
+
+            if ($registration->status === EventRegistrationStatus::Attended) {
+                return redirect()->route('events.show', $event)
+                    ->with('error', 'Kehadiran Anda sudah tercatat, pendaftaran tidak dapat dibatalkan.');
+            }
+
+            if ($registration->status !== EventRegistrationStatus::Registered) {
+                return redirect()->route('events.show', $event)
+                    ->with('error', 'Anda belum terdaftar pada event ini.');
+            }
+
+            if ($lockedEvent->hasStarted()) {
+                return redirect()->route('events.show', $event)
+                    ->with('error', 'Pendaftaran tidak dapat dibatalkan karena event sudah dimulai.');
+            }
+
             $registration->update(['status' => EventRegistrationStatus::Cancelled]);
 
             return redirect()->route('events.show', $event)
                 ->with('success', 'Pendaftaran event berhasil dibatalkan.');
-        }
-
-        return redirect()->route('events.show', $event)
-            ->with('error', 'Anda belum terdaftar pada event ini.');
+        });
     }
 }

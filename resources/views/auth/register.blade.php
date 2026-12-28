@@ -6,6 +6,7 @@
 
     <form method="POST" action="{{ route('register.store') }}" class="mt-7 space-y-4">
         @csrf
+        <input type="hidden" name="timezone" id="register-timezone" data-auto-timezone value="{{ old('timezone') }}">
 
         <div>
             <label for="name" class="mb-1.5 block text-[13px] font-semibold text-ink">Nama lengkap</label>

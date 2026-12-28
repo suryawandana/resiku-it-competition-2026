@@ -18,7 +18,12 @@ class EventParticipantController extends Controller
     {
         abort_unless($registration->event_id === $event->id, 404);
 
-        $awarded = DB::transaction(function () use ($event, $registration, $pointService): ?int {
+        if (! $event->hasStarted()) {
+            return redirect()->route('admin.events.show', $event)
+                ->with('error', 'Kehadiran hanya dapat dicatat setelah event dimulai.');
+        }
+
+        $awarded = DB::transaction(function () use ($request, $event, $registration, $pointService): ?int {
             $lockedRegistration = EventRegistration::query()
                 ->with('user')
                 ->whereKey($registration->getKey())
@@ -34,6 +39,7 @@ class EventParticipantController extends Controller
             $lockedRegistration->update([
                 'status' => EventRegistrationStatus::Attended,
                 'attended_at' => now(),
+                'attended_by' => $request->user()->id,
                 'points_awarded' => $points,
             ]);
 

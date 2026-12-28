@@ -4,11 +4,9 @@ namespace App\Http\Controllers\User;
 
 use App\Enums\DepositStatus;
 use App\Enums\EventRegistrationStatus;
-use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Reward;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -59,12 +57,6 @@ class DashboardController extends Controller
             ->get()
             ->keyBy('event_id');
 
-        $leaderboard = User::query()
-            ->where('role', Role::User)
-            ->orderByDesc('points')
-            ->limit(5)
-            ->get();
-
         $affordableRewards = Reward::query()
             ->where('is_active', true)
             ->where('stock', '>', 0)
@@ -80,7 +72,6 @@ class DashboardController extends Controller
             'recentDeposits' => $recentDeposits,
             'upcomingEvents' => $upcomingEvents,
             'myRegistrations' => $myRegistrations,
-            'leaderboard' => $leaderboard,
             'affordableRewards' => $affordableRewards,
         ]);
     }

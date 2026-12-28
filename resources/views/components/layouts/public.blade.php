@@ -1,7 +1,7 @@
 @props(['title' => null])
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-timezone="{{ user_timezone() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +27,7 @@
                 <a href="{{ route('home') }}#kategori" class="transition hover:text-forest-deep">Kategori Sampah</a>
                 <a href="{{ route('home') }}#hadiah" class="transition hover:text-forest-deep">Katalog Hadiah</a>
                 <a href="{{ route('home') }}#event" class="transition hover:text-forest-deep">Event Komunitas</a>
+                <a href="{{ route('home') }}#lokasi" class="transition hover:text-forest-deep">Lokasi</a>
             </nav>
 
             <div class="flex shrink-0 items-center gap-2 whitespace-nowrap">
@@ -55,7 +56,7 @@
                 <span class="font-semibold text-ink">Resiku</span>
                 <span class="hidden sm:inline">· Bank Sampah Digital</span>
             </div>
-            <p>&copy; {{ date('Y') }} Resiku — Empowering Innovation Through Technology</p>
+            <p>&copy; {{ date('Y') }} Resiku</p>
         </div>
     </footer>
 

@@ -43,7 +43,7 @@ class DemoActivitySeeder extends Seeder
         $events = Event::all()->keyBy('title');
 
         $this->seedDeposits($admin, $users, $categories);
-        $this->seedEventRegistrations($users, $events);
+        $this->seedEventRegistrations($admin, $users, $events);
         $this->seedRedemptions($admin, $users, $rewards);
         $this->seedPurchases($admin, $users, $rewards);
     }
@@ -129,7 +129,7 @@ class DemoActivitySeeder extends Seeder
      * @param  array<string, User>  $users
      * @param  Collection<string, Event>  $events
      */
-    private function seedEventRegistrations(array $users, Collection $events): void
+    private function seedEventRegistrations(User $admin, array $users, Collection $events): void
     {
         $pastEvent = $events['Bersih-Bersih Sungai Cikapundung'];
 
@@ -140,6 +140,7 @@ class DemoActivitySeeder extends Seeder
                 'status' => EventRegistrationStatus::Attended,
                 'points_awarded' => 250,
                 'attended_at' => $pastEvent->starts_at,
+                'attended_by' => $admin->id,
             ]);
 
             $this->pointService->credit(
@@ -174,9 +175,9 @@ class DemoActivitySeeder extends Seeder
      */
     private function seedRedemptions(User $admin, array $users, Collection $rewards): void
     {
-        $this->seedRedemption($admin, $rewards, $users['budi'], 'Pot Bunga Ban Bekas', 1, RedemptionStatus::Approved, 'Akan diambil hari Sabtu.', 'Sudah diambil di kantor bank sampah.');
-        $this->seedRedemption($admin, $rewards, $users['siti'], 'Tas Anyaman Plastik', 1, RedemptionStatus::Pending, 'Mohon dikabari jika sudah siap.');
-        $this->seedRedemption($admin, $rewards, $users['andi'], 'Meja Kopi Kayu Palet', 1, RedemptionStatus::Approved, null, 'Dijadwalkan pengiriman minggu depan.');
+        $this->seedRedemption($admin, $rewards, $users['budi'], 'Pot Bunga', 1, RedemptionStatus::Approved, 'Akan diambil hari Sabtu.', 'Sudah diambil di kantor bank sampah.');
+        $this->seedRedemption($admin, $rewards, $users['siti'], 'Tas Anyaman', 1, RedemptionStatus::Pending, 'Mohon dikabari jika sudah siap.');
+        $this->seedRedemption($admin, $rewards, $users['andi'], 'Meja Kopi', 1, RedemptionStatus::Approved, null, 'Dijadwalkan pengiriman minggu depan.');
     }
 
     /**
@@ -225,9 +226,9 @@ class DemoActivitySeeder extends Seeder
      */
     private function seedPurchases(User $admin, array $users, Collection $rewards): void
     {
-        $this->seedPurchase($admin, $rewards, $users['andi'], 'Rak Buku Kayu Palet', 1, PaymentMethod::BankTransfer, PurchaseStatus::Paid, 'Transfer dari rekening BCA.', 'Pembayaran terverifikasi.');
-        $this->seedPurchase($admin, $rewards, $users['siti'], 'Pot Bunga Ban Bekas', 2, PaymentMethod::Qris, PurchaseStatus::Pending, 'Akan dibayar sore ini.');
-        $this->seedPurchase($admin, $rewards, $users['dewi'], 'Tempat Sampah Pilah 3 Warna', 1, PaymentMethod::BankTransfer, PurchaseStatus::Rejected, null, 'Dana masuk belum terdeteksi. Silakan konfirmasi ulang ke admin.');
+        $this->seedPurchase($admin, $rewards, $users['andi'], 'Rak Buku', 1, PaymentMethod::BankTransfer, PurchaseStatus::Paid, 'Transfer dari rekening BCA.', 'Pembayaran terverifikasi.');
+        $this->seedPurchase($admin, $rewards, $users['siti'], 'Pot Bunga', 2, PaymentMethod::Qris, PurchaseStatus::Pending, 'Akan dibayar sore ini.');
+        $this->seedPurchase($admin, $rewards, $users['dewi'], 'Tempat Sampah Plastik', 1, PaymentMethod::BankTransfer, PurchaseStatus::Rejected, null, 'Dana masuk belum terdeteksi. Silakan konfirmasi ulang ke admin.');
     }
 
     /**

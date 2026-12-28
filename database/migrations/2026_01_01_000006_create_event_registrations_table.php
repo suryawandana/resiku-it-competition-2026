@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('status')->default('registered');
             $table->unsignedInteger('points_awarded')->default(0);
             $table->timestamp('attended_at')->nullable();
+            $table->foreignId('attended_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
 
             $table->unique(['event_id', 'user_id']);

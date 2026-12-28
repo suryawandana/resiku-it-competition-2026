@@ -29,8 +29,8 @@
             <div class="grid gap-4 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
                 <div class="rounded-2xl bg-muted-pill p-4">
                     <p class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#A9A59A]"><x-icon name="calendar" class="h-4 w-4" /> Tanggal</p>
-                    <p class="mt-1.5 text-sm font-semibold text-ink">{{ $event->starts_at->translatedFormat('l, d F Y') }}</p>
-                    <p class="text-xs text-muted">Pukul {{ $event->starts_at->format('H:i') }} WIB</p>
+                    <p class="mt-1.5 text-sm font-semibold text-ink">{{ user_time($event->starts_at, 'l, d F Y') }}</p>
+                    <p class="text-xs text-muted">Pukul {{ user_time($event->starts_at, 'H:i') }} {{ user_timezone_label() }}</p>
                 </div>
                 <div class="rounded-2xl bg-muted-pill p-4">
                     <p class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#A9A59A]"><x-icon name="map-pin" class="h-4 w-4" /> Lokasi</p>
@@ -59,26 +59,38 @@
                         <div>
                             <p class="flex items-center gap-2 font-semibold text-forest-deep"><x-icon name="check-circle" class="h-5 w-5" /> Kehadiran Anda sudah tercatat!</p>
                             <p class="mt-0.5 text-sm text-forest-deep">Poin sebesar {{ number_format($registration->points_awarded, 0, ',', '.') }} telah ditambahkan ke akun Anda.</p>
+                            <p class="mt-1 text-xs text-muted">Kehadiran diverifikasi oleh {{ $registration->attendedBy?->name ?? 'Admin' }} pada {{ user_time($registration->attended_at, 'd F Y · H:i') }}</p>
                         </div>
                         <a href="{{ route('points.index') }}" class="shrink-0 text-sm font-semibold text-forest-deep underline-offset-4 hover:underline">Lihat riwayat poin</a>
                     </div>
                 @elseif ($registration && $registration->status->value === 'registered')
-                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div>
-                            <p class="flex items-center gap-2 font-semibold text-ink"><x-icon name="check-circle" class="h-5 w-5 text-forest" /> Anda terdaftar pada event ini</p>
-                            <p class="mt-0.5 text-sm text-muted">Datang ke lokasi kegiatan agar admin dapat mencatat kehadiran dan memberikan poin Anda.</p>
+                    @if ($event->hasStarted())
+                        <div class="rounded-2xl border border-hairline bg-white p-5">
+                            <p class="flex items-center gap-2 font-semibold text-ink"><x-icon name="clock" class="h-5 w-5 text-forest" /> Event sudah dimulai</p>
+                            <p class="mt-1 text-sm text-muted">Anda terdaftar pada event ini dan pendaftaran sudah ditutup. Hubungi admin di lokasi agar kehadiran Anda dicatat dan poin Anda diberikan.</p>
                         </div>
-                        <form method="POST" action="{{ route('events.cancel', $event) }}" data-confirm="Batalkan pendaftaran event ini?" data-confirm-title="Batalkan Pendaftaran" data-confirm-action="Ya, Batalkan" data-confirm-tone="danger">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50">
-                                Batalkan Pendaftaran
-                            </button>
-                        </form>
-                    </div>
-                @elseif ($event->hasEnded() || ! $event->is_active)
+                    @else
+                        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <p class="flex items-center gap-2 font-semibold text-ink"><x-icon name="check-circle" class="h-5 w-5 text-forest" /> Anda terdaftar pada event ini</p>
+                                <p class="mt-0.5 text-sm text-muted">Datang ke lokasi kegiatan agar admin dapat mencatat kehadiran dan memberikan poin Anda. Pendaftaran dapat dibatalkan sebelum event dimulai.</p>
+                            </div>
+                            <form method="POST" action="{{ route('events.cancel', $event) }}" data-confirm="Batalkan pendaftaran event ini?" data-confirm-title="Batalkan Pendaftaran" data-confirm-action="Ya, Batalkan" data-confirm-tone="danger">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="inline-flex items-center justify-center rounded-full border border-rose-200 bg-white px-4 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50">
+                                    Batalkan Pendaftaran
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                @elseif (! $event->is_active)
                     <div class="rounded-2xl border border-hairline bg-white p-5 text-sm text-muted">
-                        Event ini sudah berakhir atau tidak lagi menerima pendaftaran.
+                        Pendaftaran event ini sedang ditutup oleh admin.
+                    </div>
+                @elseif ($event->hasStarted())
+                    <div class="rounded-2xl border border-hairline bg-white p-5 text-sm text-muted">
+                        Pendaftaran sudah ditutup karena event telah dimulai atau sudah berlangsung.
                     </div>
                 @elseif ($event->isFull())
                     <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800">
@@ -90,6 +102,9 @@
                             <p class="font-semibold text-ink">Tertarik ikut kegiatan ini?</p>
                             <p class="mt-0.5 text-sm text-muted">
                                 Daftar sekarang{{ $event->quota ? ', sisa '.$event->remainingQuota().' kursi' : '' }}. Pendaftaran gratis dan Anda mendapatkan poin saat hadir.
+                            </p>
+                            <p class="mt-1 flex items-center gap-1.5 text-xs text-muted">
+                                <x-icon name="clock" class="h-3.5 w-3.5" /> Pendaftaran ditutup saat event dimulai pada {{ user_time($event->starts_at, 'd M Y · H:i') }} {{ user_timezone_label() }}.
                             </p>
                         </div>
                         <form method="POST" action="{{ route('events.register', $event) }}">

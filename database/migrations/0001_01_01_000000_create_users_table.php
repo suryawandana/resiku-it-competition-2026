@@ -21,6 +21,8 @@ return new class extends Migration
             $table->unsignedInteger('points')->default(0);
             $table->string('phone')->nullable();
             $table->text('address')->nullable();
+            $table->string('avatar')->nullable();
+            $table->string('timezone')->default('Asia/Makassar');
             $table->rememberToken();
             $table->timestamps();
         });

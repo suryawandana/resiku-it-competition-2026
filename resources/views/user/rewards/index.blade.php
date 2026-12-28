@@ -133,7 +133,7 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label for="redeem-quantity" class="mb-1.5 block text-sm font-semibold text-ink">Jumlah</label>
-                        <input id="redeem-quantity" name="quantity" type="number" min="1" max="10" value="{{ old('quantity', 1) }}" required
+                        <input id="redeem-quantity" name="quantity" type="number" step="1" min="1" max="10" value="{{ old('quantity', 1) }}" required
                                class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
                     </div>
                     <div class="rounded-xl bg-butter px-4 py-2.5 ring-1 ring-inset ring-hairline-strong/70">
@@ -153,9 +153,7 @@
                     <span>Saldo Anda: <span id="redeem-user-points" class="font-semibold text-ink">{{ number_format($userPoints, 0, ',', '.') }} poin</span></span>
                 </div>
 
-                <p id="redeem-warning" class="hidden rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-700">
-                    Poin Anda tidak mencukupi untuk jumlah ini. Kurangi jumlah atau pilih hadiah lain.
-                </p>
+                <p id="redeem-warning" class="hidden rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-700"></p>
 
                 <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                     <button type="button" data-close-redeem class="inline-flex items-center justify-center rounded-full border border-hairline-strong bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-muted-pill">
@@ -198,7 +196,7 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label for="buy-quantity" class="mb-1.5 block text-sm font-semibold text-ink">Jumlah</label>
-                        <input id="buy-quantity" name="quantity" type="number" min="1" max="10" value="1" required
+                        <input id="buy-quantity" name="quantity" type="number" step="1" min="1" max="10" value="1" required
                                class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
                     </div>
                     <div class="rounded-xl bg-butter px-4 py-2.5 ring-1 ring-inset ring-hairline-strong/70">
@@ -233,9 +231,7 @@
 
                 <p id="buy-stock" class="text-xs text-muted"></p>
 
-                <p id="buy-warning" class="hidden rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-700">
-                    Jumlah melebihi stok yang tersedia. Kurangi jumlah pesanan Anda.
-                </p>
+                <p id="buy-warning" class="hidden rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-700"></p>
 
                 <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                     <button type="button" data-close-buy class="inline-flex items-center justify-center rounded-full border border-hairline-strong bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-muted-pill">

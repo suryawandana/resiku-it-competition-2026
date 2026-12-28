@@ -49,6 +49,7 @@ class EventController extends Controller
     public function store(EventRequest $request): RedirectResponse
     {
         $validated = $request->validated();
+        $validated['starts_at'] = to_app_timezone($validated['starts_at']);
         $validated['image'] = $request->file('image')->store('events', 'uploads');
 
         Event::create([
@@ -62,7 +63,7 @@ class EventController extends Controller
 
     public function show(Event $event): View
     {
-        $event->load(['creator', 'registrations.user'])->loadCount([
+        $event->load(['creator', 'registrations.user', 'registrations.attendedBy'])->loadCount([
             'registrations as active_registrations_count' => function ($query): void {
                 $query->whereIn('status', [
                     EventRegistrationStatus::Registered,
@@ -86,6 +87,7 @@ class EventController extends Controller
     public function update(EventRequest $request, Event $event): RedirectResponse
     {
         $validated = $request->validated();
+        $validated['starts_at'] = to_app_timezone($validated['starts_at']);
         unset($validated['image']);
 
         if ($request->hasFile('image')) {

@@ -10,7 +10,7 @@
                     <span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-butter"><x-upload-image :path="$event->image" :alt="$event->title" /></span>
                     <div>
                         <h2 class="text-xl font-semibold text-ink">{{ $event->title }}</h2>
-                        <p class="mt-1 text-sm text-muted">{{ $event->starts_at->translatedFormat('l, d F Y · H:i') }} · {{ $event->location }}</p>
+                        <p class="mt-1 text-sm text-muted">{{ user_time($event->starts_at, 'l, d F Y · H:i') }} · {{ $event->location }}</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -64,7 +64,7 @@
                                         <p class="font-semibold text-ink">{{ $registration->user->name }}</p>
                                         <p class="text-xs text-muted">{{ $registration->user->email }}</p>
                                     </td>
-                                    <td class="whitespace-nowrap py-3.5 pr-4 text-muted">{{ $registration->created_at->translatedFormat('d M Y · H:i') }}</td>
+                                    <td class="whitespace-nowrap py-3.5 pr-4 text-muted">{{ user_time($registration->created_at, 'd M Y · H:i') }}</td>
                                     <td class="whitespace-nowrap py-3.5 pr-4">
                                         <x-status-badge :label="$registration->status->label()" :classes="$registration->status->badgeClasses()" />
                                     </td>
@@ -73,14 +73,21 @@
                                     </td>
                                     <td class="whitespace-nowrap py-3.5 text-right">
                                         @if ($registration->status->value === 'registered')
-                                            <form method="POST" action="{{ route('admin.events.participants.attend', [$event, $registration]) }}" data-confirm="Catat kehadiran {{ $registration->user->name }} dan berikan {{ number_format($event->points_reward, 0, ',', '.') }} poin?" data-confirm-title="Catat Kehadiran" data-confirm-action="Ya, Catat Kehadiran" data-confirm-tone="primary">
-                                                @csrf
-                                                <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-forest-deep">
-                                                    <x-icon name="check-circle" class="h-4 w-4" /> Catat Kehadiran
-                                                </button>
-                                            </form>
+                                            @if ($event->hasStarted())
+                                                <form method="POST" action="{{ route('admin.events.participants.attend', [$event, $registration]) }}" data-confirm="Catat kehadiran {{ $registration->user->name }} dan berikan {{ number_format($event->points_reward, 0, ',', '.') }} poin?" data-confirm-title="Catat Kehadiran" data-confirm-action="Ya, Catat Kehadiran" data-confirm-tone="primary">
+                                                    @csrf
+                                                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-forest-deep">
+                                                        <x-icon name="check-circle" class="h-4 w-4" /> Catat Kehadiran
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <span class="inline-flex items-center gap-1 text-xs text-muted">
+                                                    <x-icon name="clock" class="h-3.5 w-3.5" /> Event belum dimulai
+                                                </span>
+                                            @endif
                                         @elseif ($registration->status->value === 'attended')
-                                            <span class="text-xs text-muted">{{ $registration->attended_at?->translatedFormat('d M Y · H:i') }}</span>
+                                            <p class="text-xs text-muted">{{ user_time($registration->attended_at, 'd M Y · H:i') }}</p>
+                                            <p class="mt-0.5 text-xs text-muted">oleh {{ $registration->attendedBy?->name ?? 'Admin' }}</p>
                                         @else
                                             <span class="text-xs text-[#A9A59A]">—</span>
                                         @endif

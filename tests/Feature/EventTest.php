@@ -77,7 +77,7 @@ test('registration is blocked for past or inactive events', function () {
 test('an admin can mark a participant as attended and award points once', function () {
     $admin = User::factory()->admin()->create();
     $user = User::factory()->create(['points' => 50]);
-    $event = Event::factory()->create(['points_reward' => 300]);
+    $event = Event::factory()->create(['points_reward' => 300, 'starts_at' => now()->subDay()]);
     $registration = EventRegistration::factory()->for($event)->for($user)->create();
 
     $this->actingAs($admin)
@@ -93,6 +93,7 @@ test('an admin can mark a participant as attended and award points once', functi
     expect($registration->status)->toBe(EventRegistrationStatus::Attended)
         ->and($registration->points_awarded)->toBe(300)
         ->and($registration->attended_at)->not->toBeNull()
+        ->and($registration->attended_by)->toBe($admin->id)
         ->and($user->fresh()->points)->toBe(350)
         ->and($user->pointTransactions()->where('type', PointTransactionType::Event)->count())->toBe(1);
 });
@@ -100,7 +101,7 @@ test('an admin can mark a participant as attended and award points once', functi
 test('a cancelled participant cannot be marked as attended', function () {
     $admin = User::factory()->admin()->create();
     $user = User::factory()->create(['points' => 0]);
-    $event = Event::factory()->create(['points_reward' => 300]);
+    $event = Event::factory()->create(['points_reward' => 300, 'starts_at' => now()->subDay()]);
     $registration = EventRegistration::factory()->for($event)->for($user)->create([
         'status' => EventRegistrationStatus::Cancelled,
     ]);
@@ -135,4 +136,61 @@ test('a regular user cannot mark event attendance', function () {
 
     expect($user->fresh()->points)->toBe(0)
         ->and($registration->fresh()->status)->toBe(EventRegistrationStatus::Registered);
+});
+
+test('a user cannot cancel a registration after the event has started', function () {
+    $user = User::factory()->create();
+    $event = Event::factory()->past()->create();
+    $registration = EventRegistration::factory()->for($event)->for($user)->create();
+
+    $this->actingAs($user)
+        ->delete(route('events.cancel', $event))
+        ->assertRedirect(route('events.show', $event))
+        ->assertSessionHas('error');
+
+    expect($registration->fresh()->status)->toBe(EventRegistrationStatus::Registered);
+});
+
+test('an admin cannot record attendance before the event has started', function () {
+    $admin = User::factory()->admin()->create();
+    $user = User::factory()->create(['points' => 0]);
+    $event = Event::factory()->create(['points_reward' => 300, 'starts_at' => now()->addDay()]);
+    $registration = EventRegistration::factory()->for($event)->for($user)->create();
+
+    $this->actingAs($admin)
+        ->post(route('admin.events.participants.attend', [$event, $registration]))
+        ->assertRedirect(route('admin.events.show', $event))
+        ->assertSessionHas('error');
+
+    expect($registration->fresh()->status)->toBe(EventRegistrationStatus::Registered)
+        ->and($user->fresh()->points)->toBe(0);
+});
+
+test('past events are shown in the history tab instead of the upcoming tab', function () {
+    $user = User::factory()->create();
+    $upcoming = Event::factory()->create(['title' => 'Event Akan Datang', 'starts_at' => now()->addDays(2)]);
+    $past = Event::factory()->past()->create(['title' => 'Event Sudah Lewat']);
+
+    $this->actingAs($user)
+        ->get(route('events.index'))
+        ->assertOk()
+        ->assertSee($upcoming->title)
+        ->assertDontSee($past->title);
+
+    $this->actingAs($user)
+        ->get(route('events.index', ['tab' => 'riwayat']))
+        ->assertOk()
+        ->assertSee($past->title)
+        ->assertDontSee($upcoming->title);
+});
+
+test('a past event detail page shows that registration is closed', function () {
+    $user = User::factory()->create();
+    $event = Event::factory()->past()->create();
+
+    $this->actingAs($user)
+        ->get(route('events.show', $event))
+        ->assertOk()
+        ->assertSee('Pendaftaran sudah ditutup')
+        ->assertDontSee('Daftar Event');
 });

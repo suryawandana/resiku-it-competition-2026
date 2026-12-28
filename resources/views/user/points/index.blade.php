@@ -16,7 +16,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[640px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-5 py-3.5">Tanggal</th>
@@ -29,13 +29,8 @@
                         <tbody class="divide-y divide-hairline">
                             @foreach ($transactions as $transaction)
                                 <tr class="hover:bg-cream">
-                                    <td class="whitespace-nowrap px-5 py-4 text-muted">{{ $transaction->created_at->translatedFormat('d M Y · H:i') }}</td>
-                                    <td class="whitespace-nowrap px-5 py-4">
-                                        <span class="inline-flex items-center gap-2 font-medium text-ink">
-                                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-muted-pill"><x-icon :name="$transaction->type->icon()" class="h-4 w-4" /></span>
-                                            {{ $transaction->type->label() }}
-                                        </span>
-                                    </td>
+                                    <td class="whitespace-nowrap px-5 py-4 text-muted">{{ user_time($transaction->created_at, 'd M Y · H:i') }}</td>
+                                    <td class="whitespace-nowrap px-5 py-4 font-medium text-ink">{{ $transaction->type->label() }}</td>
                                     <td class="px-5 py-4 text-muted">{{ $transaction->description }}</td>
                                     <td class="whitespace-nowrap px-5 py-4 text-right font-semibold {{ $transaction->amount > 0 ? 'text-forest' : 'text-rose-500' }}">
                                         {{ $transaction->amount > 0 ? '+' : '−' }}{{ number_format(abs($transaction->amount), 0, ',', '.') }}

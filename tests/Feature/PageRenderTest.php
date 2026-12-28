@@ -34,6 +34,7 @@ test('all main pages render for a regular user', function () {
         route('events.index'),
         route('events.show', $event),
         route('points.index'),
+        route('profile.edit'),
     ];
 
     foreach ($urls as $url) {
@@ -48,6 +49,7 @@ test('all main pages render for an administrator', function () {
     $category = WasteCategory::firstOrFail();
     $reward = Reward::firstOrFail();
     $event = Event::firstOrFail();
+    $member = User::where('email', 'budi@resiku.id')->firstOrFail();
 
     $urls = [
         route('home'),
@@ -75,6 +77,9 @@ test('all main pages render for an administrator', function () {
         route('admin.events.show', $event),
         route('admin.events.edit', $event),
         route('admin.users.index'),
+        route('admin.users.create'),
+        route('admin.users.edit', $member),
+        route('profile.edit'),
     ];
 
     foreach ($urls as $url) {

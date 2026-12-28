@@ -5,7 +5,7 @@
             <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div>
                     <p class="text-[13px] font-medium text-muted">Selamat datang kembali,</p>
-                    <h2 class="mt-1.5 text-[26px] font-semibold tracking-tight text-ink sm:text-[32px]">Halo, {{ $user->name }} <x-icon name="hand" class="inline-block h-6 w-6 align-[-2px] text-forest" /></h2>
+                    <h2 class="mt-1.5 text-[26px] font-semibold tracking-tight text-ink sm:text-[32px]">Halo, {{ $user->name }}</h2>
                     <p class="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted">
                         Terus setor sampah dan ikuti event komunitas untuk mengumpulkan poin. Saat ini ada
                         <span class="font-semibold text-forest-deep">{{ $affordableRewards }} hadiah</span> yang bisa Anda tukarkan.
@@ -51,11 +51,10 @@
                         @forelse ($upcomingEvents as $event)
                             @php $myRegistration = $myRegistrations->get($event->id); @endphp
                             <a href="{{ route('events.show', $event) }}" class="flex items-center gap-4 rounded-2xl border border-hairline bg-cream p-4 transition hover:border-hairline-strong hover:bg-muted-pill">
-                                <span class="flex h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$event->image" :alt="$event->title" /></span>
                                 <div class="min-w-0 flex-1">
                                     <p class="truncate text-sm font-semibold text-ink">{{ $event->title }}</p>
                                     <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                        <span class="inline-flex items-center gap-1"><x-icon name="calendar" class="h-3.5 w-3.5" /> {{ $event->starts_at->translatedFormat('d M Y · H:i') }}</span>
+                                        <span class="inline-flex items-center gap-1"><x-icon name="calendar" class="h-3.5 w-3.5" /> {{ user_time($event->starts_at, 'd M Y · H:i') }}</span>
                                         <span class="inline-flex items-center gap-1"><x-icon name="map-pin" class="h-3.5 w-3.5" /> {{ $event->location }}</span>
                                     </p>
                                 </div>
@@ -96,7 +95,7 @@
                                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-butter text-sm text-forest-deep"><x-icon :name="$deposit->wasteCategory->icon" class="h-4 w-4" /></span>
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate text-sm font-semibold text-ink">{{ $deposit->wasteCategory->name }}</p>
-                                        <p class="text-xs text-muted">{{ number_format((float) $deposit->weight, 2, ',', '.') }} {{ $deposit->wasteCategory->unit }} · {{ $deposit->created_at->translatedFormat('d M Y') }}</p>
+                                        <p class="text-xs text-muted">{{ number_format((float) $deposit->weight, 2, ',', '.') }} {{ $deposit->wasteCategory->unit }} · {{ user_time($deposit->created_at, 'd M Y') }}</p>
                                     </div>
                                     <div class="flex shrink-0 flex-col items-end gap-1">
                                         <x-status-badge :label="$deposit->status->label()" :classes="$deposit->status->badgeClasses()" />
@@ -115,17 +114,16 @@
                 {{-- Point history --}}
                 <section class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
                     <div class="flex items-center justify-between gap-4">
-                        <h3 class="text-[16px] font-semibold text-ink">Mutasi Poin Terbaru</h3>
+                        <h3 class="text-[16px] font-semibold text-ink">Aktivitas Poin Terkini</h3>
                         <a href="{{ route('points.index') }}" class="text-[13px] font-semibold text-forest hover:text-forest-deep">Semua</a>
                     </div>
 
                     <div class="mt-4 space-y-3.5">
                         @forelse ($recentTransactions as $transaction)
-                            <div class="flex items-start gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted-pill text-sm text-forest-deep"><x-icon :name="$transaction->type->icon()" class="h-4 w-4" /></span>
+                            <div class="flex items-start justify-between gap-3 py-2 first:pt-0 last:pb-0">
                                 <div class="min-w-0 flex-1">
-                                    <p class="truncate text-[13px] font-medium text-ink">{{ $transaction->description }}</p>
-                                    <p class="text-xs text-muted">{{ $transaction->created_at->translatedFormat('d M Y · H:i') }}</p>
+                                    <p class="text-[13px] font-medium leading-relaxed text-ink">{{ $transaction->description }}</p>
+                                    <p class="mt-0.5 text-xs text-muted">{{ user_time($transaction->created_at, 'd M Y · H:i') }}</p>
                                 </div>
                                 <span class="shrink-0 text-[13px] font-semibold tabular-nums {{ $transaction->amount > 0 ? 'text-forest' : 'text-rose-700' }}">
                                     {{ $transaction->amount > 0 ? '+' : '−' }}{{ number_format(abs($transaction->amount), 0, ',', '.') }}
@@ -137,24 +135,6 @@
                     </div>
                 </section>
 
-                {{-- Leaderboard --}}
-                <section class="rounded-2xl border border-hairline bg-white p-5 shadow-soft sm:p-6">
-                    <div class="flex items-center gap-2.5">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-butter text-sm text-forest-deep"><x-icon name="trophy" class="h-4 w-4" /></span>
-                        <h3 class="text-[16px] font-semibold text-ink">Papan Peringkat</h3>
-                    </div>
-                    <p class="mt-1.5 text-[13px] text-muted">Pengguna dengan poin terbanyak.</p>
-
-                    <ol class="mt-4 space-y-2">
-                        @foreach ($leaderboard as $index => $member)
-                            <li class="flex items-center gap-3 rounded-xl px-3 py-2 {{ $member->id === $user->id ? 'bg-butter' : '' }}">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold {{ $index < 3 ? 'bg-butter text-forest-deep' : 'bg-muted-pill text-muted' }}">{{ $index + 1 }}</span>
-                                <span class="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">{{ $member->name }}{{ $member->id === $user->id ? ' (Anda)' : '' }}</span>
-                                <span class="shrink-0 text-[13px] font-semibold tabular-nums text-forest-deep">{{ number_format($member->points, 0, ',', '.') }}</span>
-                            </li>
-                        @endforeach
-                    </ol>
-                </section>
             </div>
         </div>
     </div>

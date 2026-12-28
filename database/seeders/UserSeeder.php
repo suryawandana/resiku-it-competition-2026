@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
             'password' => 'password',
             'role' => Role::Admin,
             'phone' => '081200000001',
-            'address' => 'Kantor Bank Sampah Resiku, Jl. Melati No. 12, Bandung',
+            'address' => 'Kantor Bank Sampah Resiku, Bali, Indonesia',
         ]);
 
         $members = [

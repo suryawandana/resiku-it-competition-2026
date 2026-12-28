@@ -52,6 +52,10 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
+        $heroTransactions = auth()->check()
+            ? auth()->user()->pointTransactions()->latest()->limit(3)->get()
+            : collect();
+
         return view('welcome', [
             'stats' => [
                 'waste_kg' => $totalWasteKg,
@@ -62,6 +66,7 @@ class HomeController extends Controller
             'categories' => $categories,
             'rewards' => $rewards,
             'upcomingEvents' => $upcomingEvents,
+            'heroTransactions' => $heroTransactions,
         ]);
     }
 }

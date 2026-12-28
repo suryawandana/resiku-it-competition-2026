@@ -19,7 +19,7 @@ class RedemptionController extends Controller
     public function index(Request $request): View
     {
         $redemptions = $request->user()->redemptions()
-            ->with('reward')
+            ->with(['reward', 'processor'])
             ->latest()
             ->paginate(8);
 

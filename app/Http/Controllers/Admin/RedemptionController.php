@@ -21,7 +21,7 @@ class RedemptionController extends Controller
         $status = $request->query('status');
 
         $redemptions = Redemption::query()
-            ->with(['user', 'reward'])
+            ->with(['user', 'reward', 'processor'])
             ->when(
                 RedemptionStatus::tryFrom((string) $status),
                 fn ($query, RedemptionStatus $redemptionStatus) => $query->where('status', $redemptionStatus),
@@ -92,7 +92,7 @@ class RedemptionController extends Controller
 
         DB::transaction(function () use ($redemption, $validated, $request, $pointService): void {
             $lockedRedemption = Redemption::query()
-                ->with(['user', 'reward'])
+                ->with(['user', 'reward', 'processor'])
                 ->whereKey($redemption->getKey())
                 ->lockForUpdate()
                 ->firstOrFail();

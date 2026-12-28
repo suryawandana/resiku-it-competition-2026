@@ -6,6 +6,7 @@
 
     <form method="POST" action="{{ route('login.attempt') }}" class="mt-7 space-y-5">
         @csrf
+        <input type="hidden" name="timezone" id="login-timezone" data-auto-timezone value="{{ old('timezone') }}">
 
         <div>
             <label for="email" class="mb-1.5 block text-[13px] font-semibold text-ink">Email</label>
@@ -36,20 +37,6 @@
             Masuk
         </button>
     </form>
-
-    <div class="mt-6 rounded-2xl border border-hairline bg-muted-pill p-4 text-[13px]">
-        <p class="font-semibold text-ink">Akun demo untuk mencoba aplikasi</p>
-        <dl class="mt-2 space-y-1.5 text-muted">
-            <div class="flex items-center justify-between gap-2">
-                <dt>Admin</dt>
-                <dd class="font-mono text-xs text-ink">admin@resiku.id / password</dd>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-                <dt>Pengguna</dt>
-                <dd class="font-mono text-xs text-ink">budi@resiku.id / password</dd>
-            </div>
-        </dl>
-    </div>
 
     <p class="mt-6 text-center text-[13px] text-muted">
         Belum punya akun?

@@ -1,7 +1,7 @@
 @props(['title' => null])
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-timezone="{{ user_timezone() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,7 +48,7 @@
                 </ul>
             </div>
 
-            <p class="relative text-[13px] text-muted">Empowering Innovation Through Technology</p>
+            <p class="relative text-[13px] text-muted">Resiku</p>
         </aside>
 
         <main class="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">

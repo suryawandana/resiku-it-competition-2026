@@ -55,7 +55,7 @@
 
     <div>
         <label for="starts_at" class="mb-1.5 block text-sm font-semibold text-ink">Tanggal &amp; Waktu</label>
-        <input id="starts_at" name="starts_at" type="datetime-local" value="{{ old('starts_at', $event->starts_at?->format('Y-m-d\TH:i')) }}" required
+        <input id="starts_at" name="starts_at" type="datetime-local" value="{{ old('starts_at', user_time_input($event->starts_at)) }}" required
                class="w-full rounded-xl border border-hairline-strong bg-white px-4 py-2.5 text-sm text-ink shadow-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
         @error('starts_at') <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p> @enderror
     </div>

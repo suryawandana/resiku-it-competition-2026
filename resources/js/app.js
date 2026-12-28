@@ -139,6 +139,26 @@ function bindModalDismiss(modal, closeSelector, close) {
     });
 }
 
+const MAX_ORDER_QUANTITY = 10;
+
+function parseQuantity(input) {
+    const raw = input.value.trim();
+
+    if (raw === '') {
+        return null;
+    }
+
+    const quantity = Number(raw);
+
+    return Number.isFinite(quantity) ? quantity : null;
+}
+
+function setSubmitState(button, disabled) {
+    button.disabled = disabled;
+    button.classList.toggle('opacity-50', disabled);
+    button.classList.toggle('cursor-not-allowed', disabled);
+}
+
 function initRedeemModal() {
     const modal = document.getElementById('redeem-modal');
 
@@ -163,18 +183,30 @@ function initRedeemModal() {
     let selectedStock = 1;
 
     const updateTotal = () => {
-        const quantity = Math.max(1, Math.min(selectedStock, Number(quantityInput.value) || 1));
-        quantityInput.value = quantity;
+        const quantity = parseQuantity(quantityInput);
+        const validQuantity = quantity !== null && Number.isInteger(quantity) && quantity >= 1;
+        const total = validQuantity ? quantity * selectedCost : 0;
 
-        const total = quantity * selectedCost;
         totalOutput.textContent = `${formatNumber(total)} poin`;
         pointsOutput.textContent = `${formatNumber(userPoints)} poin`;
 
-        const insufficient = total > userPoints;
-        warning.classList.toggle('hidden', !insufficient);
-        submitButton.disabled = insufficient;
-        submitButton.classList.toggle('opacity-50', insufficient);
-        submitButton.classList.toggle('cursor-not-allowed', insufficient);
+        let warningMessage = '';
+
+        if (quantity === null) {
+            warningMessage = 'Masukkan jumlah terlebih dahulu.';
+        } else if (!Number.isInteger(quantity) || quantity < 1) {
+            warningMessage = 'Jumlah minimal 1 produk.';
+        } else if (quantity > selectedStock) {
+            warningMessage = `Jumlah melebihi stok yang tersedia. Sisa stok: ${selectedStock}.`;
+        } else if (quantity > MAX_ORDER_QUANTITY) {
+            warningMessage = `Maksimal ${MAX_ORDER_QUANTITY} produk per penukaran.`;
+        } else if (total > userPoints) {
+            warningMessage = 'Poin Anda tidak mencukupi untuk jumlah ini. Kurangi jumlah atau pilih hadiah lain.';
+        }
+
+        warning.textContent = warningMessage;
+        warning.classList.toggle('hidden', warningMessage === '');
+        setSubmitState(submitButton, warningMessage !== '');
     };
 
     const close = () => {
@@ -193,7 +225,7 @@ function initRedeemModal() {
             stockOutput.textContent = `Sisa stok: ${button.dataset.rewardStock}`;
             setRewardPreview(button, imageOutput, iconOutput);
 
-            quantityInput.max = Math.min(selectedStock, 10);
+            quantityInput.max = Math.min(selectedStock, MAX_ORDER_QUANTITY);
             quantityInput.value = 1;
             updateTotal();
 
@@ -203,6 +235,12 @@ function initRedeemModal() {
     });
 
     quantityInput?.addEventListener('input', updateTotal);
+    quantityInput?.addEventListener('blur', () => {
+        if (quantityInput.value.trim() === '') {
+            quantityInput.value = 1;
+            updateTotal();
+        }
+    });
     bindModalDismiss(modal, '[data-close-redeem]', close);
 }
 
@@ -228,18 +266,27 @@ function initBuyModal() {
     let selectedStock = 1;
 
     const updateTotal = () => {
-        const rawQuantity = Number(quantityInput.value) || 1;
-        const maxQuantity = Math.min(selectedStock, 10);
-        const quantity = Math.max(1, Math.min(maxQuantity, rawQuantity));
-        const exceedsStock = rawQuantity > maxQuantity;
+        const quantity = parseQuantity(quantityInput);
+        const validQuantity = quantity !== null && Number.isInteger(quantity) && quantity >= 1;
+        const total = validQuantity ? quantity * selectedPrice : 0;
 
-        quantityInput.value = quantity;
-        totalOutput.textContent = formatRupiah(quantity * selectedPrice);
+        totalOutput.textContent = formatRupiah(total);
 
-        warning.classList.toggle('hidden', !exceedsStock);
-        submitButton.disabled = exceedsStock;
-        submitButton.classList.toggle('opacity-50', exceedsStock);
-        submitButton.classList.toggle('cursor-not-allowed', exceedsStock);
+        let warningMessage = '';
+
+        if (quantity === null) {
+            warningMessage = 'Masukkan jumlah terlebih dahulu.';
+        } else if (!Number.isInteger(quantity) || quantity < 1) {
+            warningMessage = 'Jumlah minimal 1 produk.';
+        } else if (quantity > selectedStock) {
+            warningMessage = `Jumlah melebihi stok yang tersedia. Sisa stok: ${selectedStock}.`;
+        } else if (quantity > MAX_ORDER_QUANTITY) {
+            warningMessage = `Maksimal ${MAX_ORDER_QUANTITY} produk per pesanan.`;
+        }
+
+        warning.textContent = warningMessage;
+        warning.classList.toggle('hidden', warningMessage === '');
+        setSubmitState(submitButton, warningMessage !== '');
     };
 
     const close = () => {
@@ -258,7 +305,7 @@ function initBuyModal() {
             stockOutput.textContent = `Stok tersedia: ${button.dataset.rewardStock}`;
             setRewardPreview(button, imageOutput, iconOutput);
 
-            quantityInput.max = Math.min(selectedStock, 10);
+            quantityInput.max = Math.min(selectedStock, MAX_ORDER_QUANTITY);
             quantityInput.value = 1;
             updateTotal();
 
@@ -268,7 +315,42 @@ function initBuyModal() {
     });
 
     quantityInput?.addEventListener('input', updateTotal);
+    quantityInput?.addEventListener('blur', () => {
+        if (quantityInput.value.trim() === '') {
+            quantityInput.value = 1;
+            updateTotal();
+        }
+    });
     bindModalDismiss(modal, '[data-close-buy]', close);
+}
+
+function initTimezoneDetection() {
+    let browserTimezone = null;
+
+    try {
+        browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+    } catch (error) {
+        browserTimezone = null;
+    }
+
+    if (!browserTimezone) {
+        return;
+    }
+
+    document.querySelectorAll('input[data-auto-timezone]').forEach((input) => {
+        if (!input.value) {
+            input.value = browserTimezone;
+        }
+    });
+
+    document.cookie = `resiku_timezone=${encodeURIComponent(browserTimezone)}; path=/; max-age=31536000; SameSite=Lax`;
+
+    const serverTimezone = document.documentElement.dataset.timezone;
+
+    if (serverTimezone && serverTimezone !== browserTimezone && !sessionStorage.getItem('resiku_timezone_synced')) {
+        sessionStorage.setItem('resiku_timezone_synced', '1');
+        window.location.reload();
+    }
 }
 
 function initDepositForm() {
@@ -306,3 +388,4 @@ initConfirmModal();
 initRedeemModal();
 initBuyModal();
 initDepositForm();
+initTimezoneDetection();

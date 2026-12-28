@@ -4,7 +4,7 @@
     <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
             <p class="text-[13px] font-medium text-muted">{{ $label }}</p>
-            <p class="mt-3 truncate text-[30px] font-medium leading-none tracking-tight tabular-nums text-ink sm:text-[34px]">{{ $value }}</p>
+            <p class="mt-3 text-[30px] font-medium leading-tight tracking-tight tabular-nums text-ink sm:text-[34px]">{{ $value }}</p>
             @if ($hint)
                 <p class="mt-2.5 text-[13px] leading-relaxed text-muted">{{ $hint }}</p>
             @endif

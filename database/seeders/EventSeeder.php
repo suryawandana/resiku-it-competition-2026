@@ -40,7 +40,7 @@ class EventSeeder extends Seeder
                 'title' => 'Workshop Daur Ulang Plastik Jadi Furnitur',
                 'image' => 'events/workshop-daur-ulang.jpg',
                 'description' => 'Belajar langsung cara mengolah plastik bekas menjadi furnitur bernilai jual bersama pengrajin binaan Bank Sampah Resiku. Peserta akan praktik membuat pot dan rangka kursi dari bahan daur ulang. Semua bahan disediakan.',
-                'location' => 'Bank Sampah Resiku, Jl. Melati No. 12, Bandung',
+                'location' => 'Bank Sampah Resiku, Bali, Indonesia',
                 'starts_at' => now()->addDays(12)->setTime(9, 0),
                 'quota' => 30,
                 'points_reward' => 200,

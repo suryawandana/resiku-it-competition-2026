@@ -25,7 +25,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[560px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-4 py-3.5">Tanggal</th>
@@ -38,15 +38,10 @@
                         <tbody class="divide-y divide-hairline">
                             @foreach ($purchases as $purchase)
                                 <tr class="hover:bg-cream">
-                                    <td class="whitespace-nowrap px-4 py-4 text-muted">{{ $purchase->created_at->translatedFormat('d M Y') }}</td>
+                                    <td class="whitespace-nowrap px-4 py-4 text-muted">{{ user_time($purchase->created_at, 'd M Y') }}</td>
                                     <td class="px-4 py-4">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-butter"><x-upload-image :path="$purchase->reward->image" :alt="$purchase->reward->name" /></span>
-                                            <div class="min-w-0">
-                                                <p class="font-semibold text-ink">{{ $purchase->reward->name }}</p>
-                                                <p class="text-xs text-muted"><span class="font-mono">{{ $purchase->code() }}</span> · {{ $purchase->quantity }}x @ Rp {{ number_format($purchase->reward->price, 0, ',', '.') }}</p>
-                                            </div>
-                                        </div>
+                                        <p class="font-semibold text-ink">{{ $purchase->reward->name }}</p>
+                                        <p class="text-xs text-muted"><span class="font-mono">{{ $purchase->code() }}</span> · {{ $purchase->quantity }}x @ Rp {{ number_format($purchase->reward->price, 0, ',', '.') }}</p>
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-4">
                                         <p class="font-semibold text-ink">Rp {{ number_format($purchase->total_price, 0, ',', '.') }}</p>
@@ -57,6 +52,9 @@
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-4">
                                         <x-status-badge :label="$purchase->status->label()" :classes="$purchase->status->badgeClasses()" />
+                                        @if ($purchase->processor)
+                                            <p class="mt-1 text-xs text-muted">oleh {{ $purchase->processor->name }}</p>
+                                        @endif
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-4 text-right">
                                         <a href="{{ route('purchases.show', $purchase) }}" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold {{ $purchase->status->value === 'pending' ? 'bg-butter text-forest hover:bg-butter' : 'text-forest hover:bg-muted-pill' }}">

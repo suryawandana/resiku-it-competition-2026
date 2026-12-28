@@ -61,7 +61,15 @@ class Event extends Model
      */
     public function scopeUpcoming(Builder $query): void
     {
-        $query->where('is_active', true)->where('starts_at', '>=', now());
+        $query->where('is_active', true)->where('starts_at', '>', now());
+    }
+
+    /**
+     * @param  Builder<Event>  $query
+     */
+    public function scopePast(Builder $query): void
+    {
+        $query->where('starts_at', '<=', now());
     }
 
     public function registeredCount(): int
@@ -89,8 +97,13 @@ class Event extends Model
         return $this->remainingQuota() === 0;
     }
 
-    public function hasEnded(): bool
+    public function hasStarted(): bool
     {
-        return $this->starts_at->isPast();
+        return $this->starts_at->lte(now());
+    }
+
+    public function isRegistrationOpen(): bool
+    {
+        return $this->is_active && ! $this->hasStarted() && ! $this->isFull();
     }
 }

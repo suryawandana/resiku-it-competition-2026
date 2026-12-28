@@ -37,6 +37,12 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
+        $timezone = $request->input('timezone');
+
+        if (is_string($timezone) && in_array($timezone, timezone_identifiers_list(), true)) {
+            $request->user()->forceFill(['timezone' => $timezone])->save();
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'))
@@ -60,16 +66,24 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:500'],
+            'timezone' => ['nullable', 'string', 'max:100'],
         ], [], [
             'name' => 'nama lengkap',
             'email' => 'email',
             'password' => 'kata sandi',
             'phone' => 'nomor telepon',
             'address' => 'alamat',
+            'timezone' => 'zona waktu',
         ]);
+
+        $timezone = $validated['timezone'] ?? null;
+        $timezone = is_string($timezone) && in_array($timezone, timezone_identifiers_list(), true)
+            ? $timezone
+            : config('app.timezone', 'Asia/Makassar');
 
         $user = User::create([
             ...$validated,
+            'timezone' => $timezone,
             'role' => Role::User,
             'points' => 0,
         ]);

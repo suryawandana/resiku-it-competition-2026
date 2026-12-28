@@ -19,7 +19,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[720px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-5 py-3.5">Tanggal</th>
@@ -27,13 +27,14 @@
                                 <th class="px-5 py-3.5">Jumlah</th>
                                 <th class="px-5 py-3.5">Total Poin</th>
                                 <th class="px-5 py-3.5">Status</th>
+                                <th class="px-5 py-3.5">Diproses Oleh</th>
                                 <th class="px-5 py-3.5">Catatan Admin</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-hairline">
                             @foreach ($redemptions as $redemption)
                                 <tr class="hover:bg-cream">
-                                    <td class="whitespace-nowrap px-5 py-4 text-muted">{{ $redemption->created_at->translatedFormat('d M Y') }}</td>
+                                    <td class="whitespace-nowrap px-5 py-4 text-muted">{{ user_time($redemption->created_at, 'd M Y') }}</td>
                                     <td class="px-5 py-4">
                                         <span class="font-semibold text-ink">{{ $redemption->reward->name }}</span>
                                     </td>
@@ -41,6 +42,14 @@
                                     <td class="whitespace-nowrap px-5 py-4 font-semibold text-ink">{{ number_format($redemption->total_points, 0, ',', '.') }}</td>
                                     <td class="whitespace-nowrap px-5 py-4">
                                         <x-status-badge :label="$redemption->status->label()" :classes="$redemption->status->badgeClasses()" />
+                                    </td>
+                                    <td class="whitespace-nowrap px-5 py-4 text-muted">
+                                        @if ($redemption->processor)
+                                            <p class="font-medium text-ink">{{ $redemption->processor->name }}</p>
+                                            <p class="text-xs">{{ user_time($redemption->processed_at, 'd M Y · H:i') }}</p>
+                                        @else
+                                            —
+                                        @endif
                                     </td>
                                     <td class="max-w-xs px-5 py-4 text-muted">{{ $redemption->admin_notes ?: '—' }}</td>
                                 </tr>

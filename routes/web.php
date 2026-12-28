@@ -45,6 +45,10 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/event/{event}/daftar', [User\EventRegistrationController::class, 'destroy'])->name('events.cancel');
 
     Route::get('/poin', [User\PointController::class, 'index'])->name('points.index');
+
+    Route::get('/pengaturan', [User\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/pengaturan', [User\ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/pengaturan', [User\ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function (): void {
@@ -74,4 +78,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         ->name('events.participants.attend');
 
     Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::get('/users/create', [Admin\UserController::class, 'create'])->name('users.create');
+    Route::post('/users', [Admin\UserController::class, 'store'])->name('users.store');
+    Route::get('/users/{user}/edit', [Admin\UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{user}', [Admin\UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy');
 });

@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role', 'points', 'phone', 'address'])]
+#[Fillable(['name', 'email', 'password', 'role', 'points', 'phone', 'address', 'avatar', 'timezone'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -36,6 +36,11 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === Role::Admin;
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? asset('uploads/'.$this->avatar) : null;
     }
 
     /**

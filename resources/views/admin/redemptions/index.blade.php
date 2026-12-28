@@ -33,7 +33,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[680px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-4 py-3.5">Pengguna</th>
@@ -59,7 +59,7 @@
                                         @endif
                                     </td>
                                     <td class="whitespace-nowrap px-4 py-4 font-semibold text-ink">{{ number_format($redemption->total_points, 0, ',', '.') }} poin</td>
-                                    <td class="whitespace-nowrap px-4 py-4 text-muted">{{ $redemption->created_at->translatedFormat('d M Y · H:i') }}</td>
+                                    <td class="whitespace-nowrap px-4 py-4 text-muted">{{ user_time($redemption->created_at, 'd M Y · H:i') }}</td>
                                     <td class="whitespace-nowrap px-4 py-4">
                                         <x-status-badge :label="$redemption->status->label()" :classes="$redemption->status->badgeClasses()" />
                                         @if ($redemption->admin_notes)
@@ -85,7 +85,8 @@
                                                 </form>
                                             </div>
                                         @else
-                                            <span class="text-xs text-muted">{{ $redemption->processed_at?->translatedFormat('d M Y · H:i') }}</span>
+                                            <p class="text-xs text-muted">{{ user_time($redemption->processed_at, 'd M Y · H:i') }}</p>
+                                            <p class="mt-0.5 text-xs text-muted">oleh {{ $redemption->processor?->name ?? 'Admin' }}</p>
                                         @endif
                                     </td>
                                 </tr>

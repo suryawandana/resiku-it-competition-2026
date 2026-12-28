@@ -25,7 +25,7 @@
         @else
             <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-soft">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-hairline text-sm">
+                    <table class="w-full min-w-[600px] divide-y divide-hairline text-sm">
                         <thead class="bg-muted-pill text-left text-xs font-semibold uppercase tracking-wider text-muted">
                             <tr>
                                 <th class="px-5 py-3.5">Tanggal</th>
@@ -39,12 +39,9 @@
                         <tbody class="divide-y divide-hairline">
                             @foreach ($deposits as $deposit)
                                 <tr class="hover:bg-cream">
-                                    <td class="whitespace-nowrap px-5 py-4 text-muted">{{ $deposit->created_at->translatedFormat('d M Y') }}</td>
+                                    <td class="whitespace-nowrap px-5 py-4 text-muted">{{ user_time($deposit->created_at, 'd M Y') }}</td>
                                     <td class="px-5 py-4">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-muted-pill text-lg"><x-icon :name="$deposit->wasteCategory->icon" class="h-4 w-4" /></span>
-                                            <span class="font-semibold text-ink">{{ $deposit->wasteCategory->name }}</span>
-                                        </div>
+                                        <span class="font-semibold text-ink">{{ $deposit->wasteCategory->name }}</span>
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4 text-muted">{{ number_format((float) $deposit->weight, 2, ',', '.') }} {{ $deposit->wasteCategory->unit }}</td>
                                     <td class="whitespace-nowrap px-5 py-4 font-semibold {{ $deposit->points_awarded > 0 ? 'text-forest' : 'text-[#A9A59A]' }}">
